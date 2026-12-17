@@ -4,6 +4,6 @@ dist
 .DS_Store
 _archive/
 aultrum_landing_page/
-flowstate/
+/flowstate/
 fundraising/
 voice_demo/
