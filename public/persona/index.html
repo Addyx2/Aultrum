@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona | Work with Associate, your care partner, in Flowstate</title>
+<meta name="description" content="Persona is where coordinators work with Associate in Flowstate. See what needs you today, confirm the next step and look back at what was done. In beta.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block">
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border-editorial"><div class="h-16 max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-3 text-ink-primary" data-path="ecosystem" href="/" aria-label="Aultrum home"><span class="brand-logo h-5 sm:h-6" aria-hidden="true"></span></a></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-ink-primary font-headline-sm"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="flowstate" href="/flowstate/">Flowstate</a><a class="font-body-sm text-body-sm text-ink-primary font-medium hover:text-ink-dark transition-colors" data-path="persona" href="/persona/" aria-current="page">Persona</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="elements" href="/elements/">Elements</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="gateway" href="/elements/#gateway">Gateway</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="peak" href="/elements/#peak">Peak</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="statements" href="/statements/">Statements</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors py-1.5 px-space-xs" data-path="login" href="https://canvas.aultrum.co.uk/login">Log in</a><a class="hidden sm:inline-flex items-center gap-space-xs bg-ink-primary text-on-primary font-body-sm text-body-sm px-space-md py-2 rounded-full whitespace-nowrap hover:bg-primary-container hover:text-on-primary transition-all duration-150 shadow-sm" data-path="book-a-demo" href="/elements/book-a-demo/"><span class="">Book a demo</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0" href="https://canvas.aultrum.co.uk/login" aria-label="Log in to Elements"><span class="material-symbols-outlined text-on-primary text-[18px]" aria-hidden="true">person</span></a><button type="button" class="lg:hidden w-9 h-9 rounded-full border border-border-editorial bg-surface-container-lowest text-ink-dark flex items-center justify-center shrink-0" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-button><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button></div></div><div id="mobile-menu" class="lg:hidden border-t border-border-editorial bg-surface" hidden><nav class="max-w-[1320px] mx-auto px-margin md:px-margin-md py-2 flex flex-col" aria-label="Menu" data-menu-list></nav></div><script>(()=>{const b=document.querySelector("[data-menu-button]"),m=document.getElementById("mobile-menu"),l=document.querySelector("[data-menu-list]");if(!b||!m||!l)return;const links=[...document.querySelectorAll("header nav.hidden a"),...document.querySelectorAll("header a[data-path=login]")];for(const a of links){const c=document.createElement("a");c.href=a.getAttribute("href");c.textContent=a.textContent.trim();c.className="py-3 border-b border-border-editorial last:border-0 font-body-md text-body-md text-ink-dark hover:text-ink-primary";l.appendChild(c);}const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");b.firstElementChild.textContent=o?"close":"menu";};b.addEventListener("click",()=>set(m.hidden));l.addEventListener("click",e=>{if(e.target.closest("a"))set(false);});document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});})();</script></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- HERO -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg pt-16 md:pt-24">
+<div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-5">
+<p class="font-body-lg text-body-lg text-ink-primary font-medium">Persona <span class="text-ink-muted font-normal">in Flowstate, beta</span></p>
+<h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-primary tracking-tight">The care day, thought&nbsp;through</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Persona is where coordinators work with Associate, your care partner. It shows what needs you today, suggests what to do next, and keeps a record of what was done.</p>
+<div class="flex flex-wrap justify-center gap-3 mt-2">
+<a class="inline-flex items-center gap-1.5 bg-ink-primary text-on-primary font-body-sm px-5 py-2.5 rounded-full hover:bg-primary-container transition-all" href="/elements/book-a-demo/"><span>Book a demo</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a>
+<a class="inline-flex items-center font-body-sm text-ink-primary hover:text-ink-dark px-5 py-2.5 rounded-full border border-border-editorial font-medium" href="https://flowstate.aultrum.co.uk/login">Sign in to Flowstate</a>
+</div>
+</div>
+<figure class="mt-14 md:mt-20 relative overflow-hidden rounded-xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9] bg-[#2a46e0] bg-cover bg-center" style="background-image:url(/img/home/art-wide.jpg)">
+<img class="hidden sm:block absolute left-[8%] top-[9%] w-[84%] max-w-none h-auto rounded-lg ring-1 ring-black/10 shadow-[0_28px_70px_-24px_rgba(0,16,90,0.55)]" src="/img/home/persona-home.jpg" alt="Persona in Flowstate: a greeting, one box to ask Associate, and a list of what needs the coordinator today" width="2560" height="1600">
+<img class="sm:hidden absolute left-1/2 -translate-x-1/2 top-[8%] w-[74%] h-auto rounded-[1.75rem] border-[6px] border-ink-dark bg-ink-dark shadow-[0_28px_70px_-24px_rgba(0,16,90,0.55)]" src="/img/home/persona-phone.jpg" alt="Persona on a phone: a greeting, one box to ask Associate, and what needs the coordinator today" width="780" height="1688">
+</figure>
+</section>
+
+<!-- STATEMENT -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-20 md:py-32 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">The rota changes all day.<br class="hidden sm:block"> Now your plan does too.</h2>
+<div class="flex flex-col gap-5 font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+<p>A carer calls in sick at seven. A visit isn't checked in. A shift for tomorrow is still open. Each one means another list, another call, another thing to remember.</p>
+<p>Persona brings them together with the most urgent first. Associate reads the shifts, carers, packages and cases already in Flowstate, then suggests a next step you can confirm or decline.</p>
+</div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="w-full bg-surface-container border-y border-border-editorial">
+<div class="max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-20 md:py-28">
+<div class="max-w-xl mx-auto text-center mb-12 md:mb-16">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">What's inside Persona</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">One partner to ask, checks that run without you, and a history of it all.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-12">
+<div class="flex flex-col">
+<div class="md:h-60 flex flex-col justify-end gap-2 mb-7" aria-hidden="true">
+<div class="self-end max-w-[85%] bg-surface-container-highest rounded-xl px-4 py-2.5 font-body-sm text-body-sm text-ink-dark">Who can cover Mr D. tonight?</div>
+<div class="bg-surface-container-lowest border border-border-editorial rounded-xl p-4">
+<p class="font-body-sm text-body-sm text-ink-primary">Proposed change</p>
+<p class="font-body-md text-body-md text-ink-dark mt-1">Book Mark Ellis for Mr D., 18:00–19:00</p>
+<div class="flex gap-2 mt-3"><span class="px-3 py-1.5 rounded-full bg-ink-primary text-on-primary font-body-sm text-body-sm">Confirm</span><span class="px-3 py-1.5 rounded-full border border-border-editorial text-ink-dark font-body-sm text-body-sm">Decline</span></div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark">Associate</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Ask in plain words, or add the shift, carer or case you mean. Associate answers from your own Flowstate data and proposes each change.</p>
+</div>
+<div class="flex flex-col">
+<div class="md:h-60 flex flex-col justify-end mb-7" aria-hidden="true">
+<div class="bg-surface-container-lowest border border-border-editorial rounded-xl divide-y divide-border-editorial">
+<div class="px-4 py-3.5"><p class="font-body-md text-body-md text-ink-dark">Morning cover check</p><p class="font-body-sm text-body-sm text-ink-muted mt-0.5">Weekdays at 07:30</p></div>
+<div class="px-4 py-3.5"><p class="font-body-md text-body-md text-ink-dark">A visit isn't checked in on time</p><p class="font-body-sm text-body-sm text-ink-muted mt-0.5">Checked every 15 minutes</p></div>
+<div class="px-4 py-3.5"><p class="font-body-md text-body-md text-ink-dark">A shift is still open 24 hours before</p><p class="font-body-sm text-body-sm text-ink-muted mt-0.5">Checked every 15 minutes</p></div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark">Routines and watches</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Give Associate a job to do at a set time, or something to look out for. You hear when there's something to act on.</p>
+</div>
+<div class="flex flex-col">
+<div class="md:h-60 flex flex-col justify-end mb-7" aria-hidden="true">
+<ol class="bg-surface-container-lowest border border-border-editorial rounded-xl p-4 flex flex-col gap-4">
+<li class="grid grid-cols-[3rem_1fr] gap-2"><span class="font-body-sm text-body-sm text-ink-muted pt-0.5">08:56</span><span class="font-body-md text-body-md text-ink-dark">Booked Mark Ellis for Mr D.</span></li>
+<li class="grid grid-cols-[3rem_1fr] gap-2"><span class="font-body-sm text-body-sm text-ink-muted pt-0.5">08:16</span><span class="font-body-md text-body-md text-ink-dark">A visit at Mrs A. isn't checked in on time</span></li>
+<li class="grid grid-cols-[3rem_1fr] gap-2"><span class="font-body-sm text-body-sm text-ink-muted pt-0.5">07:30</span><span class="font-body-md text-body-md text-ink-dark">Morning cover check ran</span></li>
+</ol>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark">Rounds</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">The dated history of what Associate has done: changes you confirmed, routines that ran, watches that came true and tasks finished.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHERE IT HELPS -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-20 md:py-28">
+<div class="max-w-xl mb-10 md:mb-14">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Where Persona helps</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">Three moments in a coordinator's day that usually start with a phone call.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-5">
+<div>
+<div class="rounded-xl aspect-square bg-[#5d72f0] bg-cover bg-left p-5 lg:p-7 flex items-center" style="background-image:url(/img/home/art-wide.jpg)" aria-hidden="true">
+<div class="w-full bg-surface-container-lowest rounded-xl p-4 lg:p-5 shadow-[0_20px_50px_-20px_rgba(0,16,90,0.5)]">
+<p class="font-body-md text-body-md font-medium text-ink-dark">Mr D. · open shift</p>
+<p class="font-body-sm text-body-sm text-ink-muted mt-0.5">Thursday 18:00–19:00</p>
+<div class="mt-4 pt-4 border-t border-border-editorial flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm text-ink-dark">Text sent to 4 carers</span><span class="font-body-sm text-body-sm text-ink-muted">17:02</span></div>
+<div class="mt-2.5 flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm text-ink-dark">Mark replied YES</span><span class="font-body-sm text-body-sm text-ink-muted">17:05</span></div>
+<p class="mt-4 inline-block px-3 py-1.5 rounded-full bg-primary-fixed text-primary font-body-sm text-body-sm font-medium">Mark is booked</p>
+</div></div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark mt-5">Filling an open shift</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Ask who fits, or start a Pushbot to text carers for you. The first eligible carer to reply YES is booked.</p>
+</div>
+<div>
+<div class="rounded-xl aspect-square bg-[#5d72f0] bg-cover bg-center p-5 lg:p-7 flex items-center" style="background-image:url(/img/home/art-tall.jpg)" aria-hidden="true">
+<div class="w-full bg-surface-container-lowest rounded-xl p-4 lg:p-5 shadow-[0_20px_50px_-20px_rgba(0,16,90,0.5)]">
+<p class="font-body-sm text-body-sm text-ink-muted">08:16 · Watch came true</p>
+<p class="font-body-md text-body-md font-medium text-ink-dark mt-1">A visit at Mrs A. isn't checked in on time</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3 pt-3 border-t border-border-editorial">The 08:00 visit isn't checked in yet. Consider opening an attendance case.</p>
+</div></div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark mt-5">Spotting a late visit</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Set a watch on a package and see visits that aren't checked in on time, so you can ring the carer sooner.</p>
+</div>
+<div>
+<div class="rounded-xl aspect-square bg-[#5d72f0] bg-cover bg-right p-5 lg:p-7 flex items-center" style="background-image:url(/img/home/art-wide.jpg)" aria-hidden="true">
+<div class="w-full bg-surface-container-lowest rounded-xl p-4 lg:p-5 shadow-[0_20px_50px_-20px_rgba(0,16,90,0.5)]">
+<p class="font-body-sm text-body-sm text-ink-muted">Attendance case</p>
+<p class="font-body-md text-body-md font-medium text-ink-dark mt-1">Morning visit not checked in, Mrs A.</p>
+<div class="mt-4 pt-4 border-t border-border-editorial flex flex-col gap-2.5 font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[16px]">check_circle</span>Reported</span>
+<span class="flex items-center gap-2 text-ink-primary font-medium"><span class="material-symbols-outlined text-[16px]">radio_button_checked</span>Investigating</span>
+<span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>Resolved</span>
+</div></div></div>
+<h3 class="font-headline-sm text-headline-sm text-ink-dark mt-5">Working a case through</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Associate suggests the next step on an open case and drafts the update. You decide when it moves on.</p>
+</div>
+</div>
+</section>
+
+<!-- IN CONTROL -->
+<section class="w-full bg-canvas-warm border-y border-border-editorial">
+<div class="max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-20 md:py-28 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+<div class="max-w-md">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">You stay in charge</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">Associate does the legwork. The judgement is yours, and there's a record to look back on.</p>
+</div>
+<dl class="flex flex-col divide-y divide-border-editorial border-y border-border-editorial">
+<div class="py-6"><dt class="font-headline-md text-headline-md text-ink-primary">You confirm</dt><dd class="font-body-md text-body-md text-on-surface-variant mt-1.5">Associate shows you each change it wants to make, with Confirm and Decline side by side.</dd></div>
+<div class="py-6"><dt class="font-headline-md text-headline-md text-ink-primary">The same rules apply</dt><dd class="font-body-md text-body-md text-on-surface-variant mt-1.5">Its bookings go through the checks yours do, including clashes and expired worker checks.</dd></div>
+<div class="py-6"><dt class="font-headline-md text-headline-md text-ink-primary">Care records stay out</dt><dd class="font-body-md text-body-md text-on-surface-variant mt-1.5">Care notes, care plans and health details belong in your care-records system, not here.</dd></div>
+<div class="py-6"><dt class="font-headline-md text-headline-md text-ink-primary">Emergencies go to people</dt><dd class="font-body-md text-body-md text-on-surface-variant mt-1.5">Persona is not an emergency service. If anyone is in danger, ring 999.</dd></div>
+</dl>
+</div>
+</section>
+
+<!-- ROUNDS SHOT -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg pt-20 md:pt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-4">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Look back at<br class="hidden lg:block"> any day</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">Open Rounds to see what happened, when, and which person or package it was about. Your own tasks and what's running for you sit alongside.</p>
+</div>
+<figure class="lg:col-span-8 relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-[16/10] bg-[#5d72f0] bg-cover bg-center" style="background-image:url(/img/home/art-wide.jpg)">
+<img class="absolute left-[7%] top-[10%] w-[160%] sm:w-[110%] max-w-none h-auto rounded-lg ring-1 ring-black/10 shadow-[0_28px_70px_-24px_rgba(0,16,90,0.55)]" src="/img/home/persona-rounds.jpg" alt="Rounds in Persona: a dated list of what Associate has done, beside the coordinator's tasks" width="2560" height="1600" loading="lazy">
+</figure>
+</section>
+
+<!-- STATEMENT LINK -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-20 md:py-32 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+<div><p class="font-body-md text-body-md text-ink-muted mb-3">From our statements</p>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight max-w-md">Persona Intelligence: Judgement Computerised</h2></div>
+<div class="flex flex-col gap-5 font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+<p>Persona Intelligence is the discipline of computerising judgement: learning what good looks like from expert decisions, and applying it consistently at scale.</p>
+<a class="inline-flex items-center gap-1.5 font-medium text-ink-primary hover:text-ink-dark self-start" href="/statements/persona-intelligence/">Read the statement<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+</div>
+</section>
+
+<!-- CLOSE -->
+<section class="w-full max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg pb-20 md:pb-28">
+<div class="rounded-xl bg-ink-primary text-on-primary overflow-hidden grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 md:p-12 flex flex-col items-start justify-between gap-10">
+<div><h2 class="font-headline-lg text-headline-md md:text-headline-lg tracking-tight">See Persona at work</h2>
+<p class="font-body-lg text-body-lg text-on-primary/85 mt-3 max-w-sm">Book a demo and we'll walk through a coordinator's morning with you. Persona is part of Flowstate, in beta.</p></div>
+<a class="inline-flex items-center gap-1.5 bg-surface-container-lowest text-ink-primary font-body-sm font-medium px-5 py-2.5 rounded-full hover:bg-surface-container transition-colors" href="/elements/book-a-demo/"><span>Book a demo</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a>
+</div>
+<div class="relative min-h-[260px] md:min-h-[380px] overflow-hidden"><img class="absolute left-6 md:left-4 top-2 md:top-12 w-[190%] max-w-none h-auto rounded-lg object-left" style="clip-path:inset(0 0 0 27.2% round 8px);margin-left:-51.7%" src="/img/home/persona-chat.jpg" alt="A chat with Associate, showing two proposed changes to confirm or decline" width="2560" height="1600" loading="lazy"></div>
+</div>
+</section>
+</div></main>
+<footer class="w-full bg-canvas-warm border-t border-border-editorial"><div class="max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg pt-16 pb-10">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-10">
+<div class="col-span-2 md:col-span-3 lg:col-span-2 flex flex-col gap-4 max-w-sm">
+<a class="flex items-center gap-3 text-ink-primary" href="/" aria-label="Aultrum home"><span class="brand-logo h-7" aria-hidden="true"></span></a>
+<p class="font-body-sm text-body-sm text-ink-muted">Proactive care through Empathetic Intelligence. AI-native infrastructure for social care.</p>
+<div class="flex flex-wrap gap-x-4 gap-y-2"><a class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="https://x.com/aultrumai"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">alternate_email</span>X (Twitter)</a><a class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="https://instagram.com/aultrumai"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>Instagram</a></div>
+</div>
+<div><h4 class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider mb-4">Products</h4><div class="flex flex-col gap-3"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/flowstate/">Flowstate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/persona/">Persona</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/elements/">Elements</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/elements/#gateway">Gateway</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/elements/#peak">Peak</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/pleasant/">Pleasant</a></div></div>
+<div><h4 class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider mb-4">Resources</h4><div class="flex flex-col gap-3"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/statements/">Statements</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/research/index.html">Editorials</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/shop.html">Merch</a></div></div>
+<div><h4 class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider mb-4">Company</h4><div class="flex flex-col gap-3"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/mantle/">Mantle</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/vision.html">Vision</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/manifesto.html">Manifesto</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="https://clumsy-bellflower-61e.notion.site/Careers-3d8547e8d49a808e9582e864183d1d9f?source=copy_link">Careers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/apply.html">Contact</a></div></div>
+<div><h4 class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider mb-4">Legal</h4><div class="flex flex-col gap-3"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/privacy/">Privacy policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/terms/">Terms of service</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="/dpa/">Data processing</a></div></div>
+</div>
+<div class="mt-12 pt-6 border-t border-border-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<p class="font-label-mono text-label-mono text-ink-muted">© 2026 Aultrum. All rights reserved. Proactive care through Empathetic Intelligence.</p>
+<a class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider hover:text-ink-dark" href="/manifesto.html">Manifesto</a>
+</div>
+</div></footer>
+
+</body>
+</html>
