@@ -14,7 +14,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Homepage hero: the flock of geese from Flowstate beta, flying over the hero. */
+/* The small flock behind the opening of /flowstate/ and the vision page. */
 .sky-hero { position: relative; overflow: hidden; }
 .flight { position: absolute; inset: 0 0 auto 0; height: 760px; pointer-events: none; z-index: 0; }
 .goose-flock { position: absolute; inset: 0; overflow: hidden; color: #34407d; }
@@ -35,6 +35,30 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 @media (prefers-reduced-motion: reduce) {
   .goose { display: none; }
+}
+
+/* The homepage's sky: scripts/hero_sky.py. Beside the headline on wide screens, under the form on smaller ones. */
+.sky { pointer-events: none; position: relative; height: 270px; margin: -16px -1.25rem 24px; overflow: hidden; }
+.sky svg { position: absolute; top: -18px; left: calc(50% - 262px); width: 660px; height: 330px; overflow: visible; }
+.sky .cl { fill: #dfe4ff; transform: translateX(var(--x)); animation: sky-cloud var(--t) linear var(--d) infinite; }
+.sky .far { fill: #eef0fb; }
+.sky .st { stroke: #c3ccff; stroke-width: 2.5; stroke-linecap: round; }
+.sky .run { stroke: #0021cc; stroke-dasharray: 5 95; stroke-dashoffset: 100; opacity: .75; animation: sky-stream var(--t) linear infinite; }
+.sky .flock { fill: #00107a; animation: sky-glide 7s ease-in-out infinite; }
+.sky .wing { animation: sky-beat 1.05s ease-in-out var(--d) infinite; }
+.sky .back { opacity: .5; }
+@keyframes sky-cloud { from { transform: translateX(1300px); } to { transform: translateX(-400px); } }
+@keyframes sky-stream { from { stroke-dashoffset: 105; } to { stroke-dashoffset: 5; } }
+@keyframes sky-glide { 0%, 100% { transform: translate(-10px, 9px); } 50% { transform: translate(14px, -11px); } }
+@keyframes sky-beat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.6); } }
+@media (min-width: 1240px) {
+  .sky { position: absolute; z-index: -1; top: 0; left: 760px; right: calc(min(0px, (1320px - 100vw) / 2)); height: 560px; margin: 0; -webkit-mask: linear-gradient(90deg, transparent 90px, #000 230px); mask: linear-gradient(90deg, transparent 90px, #000 230px); }
+  .sky svg { top: 64px; left: 0; width: 800px; height: 400px; }
+}
+@media (min-width: 1380px) { .sky svg { top: 28px; width: 1000px; height: 500px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sky .cl, .sky .flock, .sky .wing { animation: none; }
+  .sky .run { display: none; }
 }
 
 /* Elements hidden with the hidden attribute stay hidden, whatever display class they carry. */
