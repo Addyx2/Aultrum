@@ -38,7 +38,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 
 /* The homepage's sky: scripts/hero_sky.py. Beside the headline on wide screens, under the form on smaller ones. */
-.sky { pointer-events: none; position: relative; height: 270px; margin: -16px -1.25rem 24px; overflow: hidden; }
+.sky { pointer-events: none; position: relative; height: 290px; margin: -16px calc(50% - 50vw) 12px; overflow: hidden; }
 .sky svg { position: absolute; top: -18px; left: calc(50% - 262px); width: 660px; height: 330px; overflow: visible; }
 .sky .cl { fill: #dfe4ff; transform: translateX(var(--x)); animation: sky-cloud var(--t) linear var(--d) infinite; }
 .sky .far { fill: #eef0fb; }
