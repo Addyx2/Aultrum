@@ -84,6 +84,11 @@
       "source": "/privacy.html",
       "destination": "/privacy/",
       "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/index/",
+      "permanent": false
     }
   ]
 }
