@@ -89,6 +89,16 @@
       "source": "/index",
       "destination": "/index/",
       "permanent": false
+    },
+    {
+      "source": "/numbers",
+      "destination": "/numbers/",
+      "permanent": false
+    },
+    {
+      "source": "/Numbers",
+      "destination": "/numbers/",
+      "permanent": false
     }
   ]
 }

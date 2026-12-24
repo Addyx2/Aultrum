@@ -9,7 +9,7 @@ import pathlib
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html"] + [f"public/{p}/index.html" for p in (
-    "flowstate", "index", "persona", "mantle", "privacy", "terms", "dpa",
+    "flowstate", "index", "numbers", "persona", "mantle", "privacy", "terms", "dpa",
     "statements", "statements/persona-intelligence", "statements/quality-yardstick")]
 APP = "https://flowstate.aultrum.co.uk/login"
 

@@ -1,0 +1,46 @@
+/* "Social care in numbers": the homepage section and /numbers/. Written by scripts/numbers.py. */
+.nm { --blue:#0021cc; --ink:#121417; --soft:#444655; --mute:#66635d; --line:#ddd5c6; background:#fff9ed; color:var(--ink); overflow:hidden; }
+.nm-wrap { max-width:1320px; margin:0 auto; padding-inline:clamp(1.25rem,4.4vw,4rem); }
+.nm h2,.nm h1,.nm h3 { font-family:var(--font-display); font-weight:500; text-wrap:balance; }
+.nm h2 { font-size:clamp(34px,5vw,68px); line-height:1.04; letter-spacing:-.04em; text-align:center; max-width:15em; margin:0 auto; }
+.nm-home { border-top:1px solid #e3dccf; padding-top:clamp(80px,9vw,136px); scroll-margin-top:64px; }
+.nm-facts { display:grid; grid-template-columns:repeat(5,1fr); margin-top:clamp(40px,5vw,76px); border-top:1px solid var(--line); }
+.nm-facts button { position:relative; width:100%; height:100%; padding:30px 12px 34px; text-align:center; display:flex; flex-direction:column; align-items:center; color:var(--mute); transition:color .3s; cursor:pointer; }
+.nm-facts button::before { content:""; position:absolute; left:0; right:0; top:-1px; height:3px; background:var(--blue); transform:scaleX(0); transform-origin:left; }
+.nm-facts button.on::before { transform:none; }
+.nm-facts.auto button.on::before { animation:nm-run 7s linear; }
+.nm-facts.held button.on::before { animation-play-state:paused; }
+@keyframes nm-run { from { transform:scaleX(0); } to { transform:none; } }
+.nm-facts b { font:500 clamp(34px,3.9vw,56px)/1 var(--font-display); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.nm-facts span { font-size:16px; line-height:1.4; margin-top:12px; max-width:13em; text-wrap:balance; }
+.nm-facts button.on,.nm-facts button:hover { color:var(--ink); } .nm-facts button.on b { color:var(--blue); }
+.nm a:focus-visible,.nm button:focus-visible { outline:3px solid #8fa0ff; outline-offset:3px; }
+.nm-sky { position:relative; height:clamp(420px,46vw,660px); background:linear-gradient(#fff9ed 0%,#f6efef 20%,#cfd2fb 56%,#7d8df2 84%,#4d62e6 100%); }
+.nm-sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+.nm-key { position:absolute; inset:auto 0 0 0; } .nm-key .nm-wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:18px; color:#fff; font-size:15px; }
+.nm-key button { min-width:44px; min-height:44px; padding:0 16px; border-radius:12px; background:rgba(0,16,122,.42); color:#fff; font-size:15px; font-weight:500; } .nm-key button:hover { background:#00107a; }
+.nm-key p { background:rgba(0,16,122,.42); border-radius:12px; padding:11px 16px; }
+.nm-pub { display:grid; gap:36px 64px; padding-block:clamp(56px,6vw,96px); align-items:end; }
+.nm-pub h3 { font-size:17px; font-family:var(--font-body); font-weight:500; color:var(--blue); }
+.nm-pub p { font:500 clamp(25px,2.7vw,38px)/1.2 var(--font-display); letter-spacing:-.03em; max-width:24em; color:var(--mute); margin-top:14px; text-wrap:pretty; } .nm-pub p strong { font-weight:500; color:var(--ink); }
+.nm-go { display:flex; justify-content:space-between; align-items:center; gap:24px; border-top:2px solid var(--blue); padding:20px 0 6px; color:var(--blue); font:500 clamp(21px,1.9vw,26px)/1.2 var(--font-display); letter-spacing:-.025em; }
+.nm-go svg { width:44px; flex:none; transition:transform .3s cubic-bezier(.2,.7,.2,1); } .nm-go:hover svg { transform:translateX(8px); }
+@media (min-width:900px) { .nm-pub { grid-template-columns:minmax(0,7fr) minmax(0,4fr); } }
+@media (max-width:899px) { .nm-facts { grid-template-columns:repeat(2,1fr); } .nm-facts li { border-bottom:1px solid var(--line); } .nm-facts li:first-child { grid-column:1/-1; } .nm-facts button { padding:24px 10px 26px; } .nm-facts li:first-child b { font-size:60px; } }
+@media (prefers-reduced-motion:reduce) { .nm-go svg,.nm-facts button { transition:none; } .nm-facts.auto button.on::before { animation:none; } }
+
+/* /numbers/ */
+.np { padding-block:clamp(56px,7vw,104px) 0; }
+.np h1 { font-size:clamp(48px,8.6vw,124px); line-height:.92; letter-spacing:-.06em; color:var(--blue); }
+.np-lead { font-size:clamp(18px,1.6vw,22px); line-height:1.5; color:var(--soft); max-width:34em; margin-top:28px; text-wrap:pretty; }
+.np-meta { font-size:15px; color:var(--mute); margin-top:16px; }
+.np-list { margin-top:clamp(48px,6vw,88px); }
+.np-list > li { border-top:1px solid var(--line); padding-block:clamp(32px,4vw,56px); display:grid; gap:20px 64px; }
+.np-list b { display:block; font:500 clamp(52px,6.6vw,96px)/.95 var(--font-display); letter-spacing:-.06em; }
+.np-list h2 { font-size:clamp(22px,2vw,28px); line-height:1.25; letter-spacing:-.025em; text-align:left; margin:0; max-width:24em; }
+.np-list p { font-size:17px; line-height:1.55; color:var(--soft); max-width:38em; margin-top:12px; text-wrap:pretty; }
+.np-list .src { font-size:15px; color:var(--mute); } .np-list a,.np-notes a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+.np-geese { width:100%; max-width:620px; height:auto; display:block; margin-top:22px; fill:var(--blue); }
+@media (min-width:900px) { .np-list > li { grid-template-columns:minmax(0,4fr) minmax(0,7fr); } }
+.np-notes { background:#f3ede2; padding-block:clamp(56px,6vw,96px); } .np-notes h2 { text-align:left; margin:0; font-size:clamp(28px,3vw,42px); }
+.np-notes li { font-size:17px; line-height:1.55; color:var(--soft); max-width:44em; margin-top:16px; }
