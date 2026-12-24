@@ -69,7 +69,7 @@ SECTION = f'''<!-- FEATURES: written by scripts/highlights.py -->
 '''
 s = PAGE.read_text(encoding="utf-8")
 s = re.sub(r"<!-- FEATURES:.*?<!-- /FEATURES -->\n", "", s, flags=re.S)
-cut = s.rindex("<!-- ====", 0, s.index('<section id="pleasant"'))
+cut = s.index("<!-- NUMBERS:")
 s = s[:cut] + SECTION + s[cut:]
 if "highlights.css" not in s:
     s = s.replace('<link rel="stylesheet" href="/assets/home.css">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap">\n<link rel="stylesheet" href="/assets/home.css">\n<link rel="stylesheet" href="/assets/highlights.css">')
