@@ -13,7 +13,7 @@ DEMO = "/pleasant/book-a-demo/"
 
 home = (SITE / "index.html").read_text(encoding="utf-8")
 head = home[: home.index("<header")]
-header = home[home.index("<header") : home.index("</header>") + 9]
+header = (SITE / "scripts" / "product_header.html").read_text(encoding="utf-8").strip()
 footer = home[home.index("<footer") : home.index("</footer>") + 9]
 
 head = head.replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n', '<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">\n')

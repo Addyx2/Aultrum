@@ -49,9 +49,7 @@ def page_head(title, description):
 
 
 def page_header():
-    nav = re.search(r'<nav class="hidden lg:flex[^"]*"[^>]*>.*?</nav>', header, re.S).group(0)
-    marked = nav.replace('class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" data-path="statements"', 'class="font-body-sm text-body-sm text-ink-primary" aria-current="page" data-path="statements"')
-    return header.replace(nav, marked)
+    return header
 
 
 def write(path, title, description, main):
