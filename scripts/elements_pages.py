@@ -1,4 +1,4 @@
-"""Writes aultrum.co.uk/elements/ and /elements/book-a-demo/ in the homepage's design.
+"""Writes aultrum.co.uk/elements/ and /book-a-demo/ in the homepage's design.
 
 Elements is the add-ons (Gateway, Peak, custom ones). Gateway and Peak are parked, so the page says they come later (December 2026). Their app is Canvas, at canvas.aultrum.co.uk. /canvas/ redirects here.
 Header and footer come from the homepage (index.html). CSS: npm run build:home-css.
@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE / "public" / "elements"
 CONSOLE = "https://canvas.aultrum.co.uk"
-DEMO = "/elements/book-a-demo/"
+DEMO = "/book-a-demo/"
 LOGIN = f"{CONSOLE}/login"
 CONTACT = "Wisdom@aultrum.co.uk"
 
@@ -41,7 +41,7 @@ def page_header(active):
         return f'<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-ink-primary transition-colors" href="{href}">{t}</a>'
 
     h = h.replace(nav, re.sub(r">.*</nav>", ">" + "".join(item(*n) for n in NAV) + "</nav>", nav, flags=re.S))
-    h = h.replace('data-path="book-a-demo" href="/elements/book-a-demo/"><span class="">Book a demo</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="w-8', f'data-path="book-a-demo" href="{DEMO}"><span class="">Book a demo</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="w-8')
+    h = h.replace('data-path="book-a-demo" href="/book-a-demo/"><span class="">Book a demo</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="w-8', f'data-path="book-a-demo" href="{DEMO}"><span class="">Book a demo</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="w-8')
     assert LOGIN in h
     return h
 
@@ -248,11 +248,11 @@ demo_js = '''<script>
   });
   Cal.ns.elementsdemo("ui", { hideEventTypeDetails: false, layout: "month_view" });
 </script>'''
-write(ROOT / "book-a-demo" / "index.html", "Book a demo | Aultrum", "Book a demo of Flowstate, in beta. Bring a real problem from your rota and we’ll work through it with you.", "", demo, demo_js)
+write(SITE / "public" / "book-a-demo" / "index.html", "Book a demo | Aultrum", "Book a demo of Flowstate, in beta. Bring a real problem from your rota and we’ll work through it with you.", "", demo, demo_js)
 
 
 # ---------------------------------------------------------------- /canvas/ moved here
-for old, new in [("canvas/index.html", "/elements/"), ("canvas/book-a-demo/index.html", "/elements/book-a-demo/")]:
+for old, new in [("canvas/index.html", "/elements/"), ("canvas/book-a-demo/index.html", "/book-a-demo/")]:
     p = SITE / "public" / old
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to Elements</title><link rel="canonical" href="https://aultrum.co.uk{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><p>Canvas is now <a href="{new}">Elements</a>.</p></body></html>\n', encoding="utf-8")

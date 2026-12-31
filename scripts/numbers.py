@@ -91,7 +91,7 @@ PAGE = f'''<!DOCTYPE html>
 <header></header><main class="nm pt-16"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="goose" d="{GOOSE}"/></svg>
 <article class="np"><div class="nm-wrap"><h1>Social care in numbers</h1><p class="np-lead">We measure the progress of social care as a means of informing the needs of adult care in the UK. These are the figures we start from, and where each one comes from.</p><p class="np-meta">Published by Aultrum on 24 December 2026. In the pictures, each goose is 100,000 people or jobs.</p>
 <ol class="np-list">{"".join(entry(*f) for f in FACTS + MONEY)}</ol></div>
-<section class="np-notes"><div class="nm-wrap"><h2>How to read these</h2><ul><li>Social care is run separately in England, Scotland, Wales and Northern Ireland, and each counts it differently. Where a figure is for England only, we say so.</li><li>The figures come from different years, because that is when each was last published. Don’t add them together.</li><li>We didn’t collect these figures ourselves. If one is out of date, <a href="/elements/book-a-demo/">tell us</a> and we’ll correct it.</li></ul></div></section></article>
+<section class="np-notes"><div class="nm-wrap"><h2>How to read these</h2><ul><li>Social care is run separately in England, Scotland, Wales and Northern Ireland, and each counts it differently. Where a figure is for England only, we say so.</li><li>The figures come from different years, because that is when each was last published. Don’t add them together.</li><li>We didn’t collect these figures ourselves. If one is out of date, <a href="/book-a-demo/">tell us</a> and we’ll correct it.</li></ul></div></section></article>
 </main>{footer}
 </body>
 </html>

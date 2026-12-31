@@ -9,7 +9,7 @@ import pathlib
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html"] + [f"public/{p}/index.html" for p in (
-    "flowstate", "index", "numbers", "persona", "mantle", "privacy", "terms", "dpa",
+    "flowstate", "book-a-demo", "index", "numbers", "persona", "mantle", "privacy", "terms", "dpa",
     "statements", "statements/persona-intelligence", "statements/quality-yardstick")]
 APP = "https://flowstate.aultrum.co.uk/login"
 
@@ -83,14 +83,14 @@ HEADER = f'''<header class="fixed top-0 left-0 right-0 z-50 bg-surface border-b 
 <a class="flex items-center text-ink-primary" href="/" aria-label="Aultrum home"><span class="brand-logo h-5 sm:h-6" aria-hidden="true"></span></a>
 <nav class="hidden lg:flex items-center gap-8" aria-label="Main">{top("Platforms")}{top("Products")}<a class="{ITEM}" href="/flowstate/#pricing">Pricing</a>{top("Resources")}</nav>
 <div class="flex items-center gap-2 sm:gap-5">
-<a class="hidden sm:inline-block font-body-sm text-body-sm text-ink-dark hover:text-ink-primary transition-colors" href="/elements/book-a-demo/">Book a demo</a>
+<a class="hidden sm:inline-block font-body-sm text-body-sm text-ink-dark hover:text-ink-primary transition-colors" href="/book-a-demo/">Book a demo</a>
 <a class="inline-flex items-center bg-ink-primary text-on-primary font-body-sm text-body-sm font-medium px-4 py-2.5 rounded-full whitespace-nowrap hover:bg-primary transition-colors" href="{APP}">Use Flowstate</a>
 <button type="button" class="lg:hidden w-10 h-10 rounded-full border border-border-editorial bg-surface-container-lowest text-ink-dark flex items-center justify-center shrink-0" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-button><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
 </div></div>
 {panel("Platforms", cards(PLATFORMS) + strip())}
 {panel("Products", cards(PRODUCTS))}
 {panel("Resources", resources())}
-<div id="mobile-menu" class="lg:hidden border-t border-border-editorial bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto" hidden><nav class="max-w-[1320px] mx-auto px-margin md:px-margin-md pb-6 flex flex-col" aria-label="Menu">{m_group("Platforms", m_cards(PLATFORMS) + m_links([("Elements add-ons (coming later)", "/elements/")]))}{m_group("Products", m_cards(PRODUCTS))}<a class="border-b border-border-editorial py-4 font-headline-sm text-headline-sm text-ink-dark" href="/flowstate/#pricing">Pricing</a>{m_group("Resources", m_links(RESOURCES))}<a class="py-4 font-headline-sm text-headline-sm text-ink-primary" href="/elements/book-a-demo/">Book a demo</a></nav></div>
+<div id="mobile-menu" class="lg:hidden border-t border-border-editorial bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto" hidden><nav class="max-w-[1320px] mx-auto px-margin md:px-margin-md pb-6 flex flex-col" aria-label="Menu">{m_group("Platforms", m_cards(PLATFORMS) + m_links([("Elements add-ons (coming later)", "/elements/")]))}{m_group("Products", m_cards(PRODUCTS))}<a class="border-b border-border-editorial py-4 font-headline-sm text-headline-sm text-ink-dark" href="/flowstate/#pricing">Pricing</a>{m_group("Resources", m_links(RESOURCES))}<a class="py-4 font-headline-sm text-headline-sm text-ink-primary" href="/book-a-demo/">Book a demo</a></nav></div>
 <script src="/assets/site-menu.js" defer></script></header>'''
 
 if __name__ == "__main__":

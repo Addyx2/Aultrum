@@ -9,7 +9,7 @@ import pathlib
 SITE = pathlib.Path(__file__).resolve().parent.parent
 flow = (SITE / "public/flowstate/index.html").read_text(encoding="utf-8")
 FOOTER = flow[flow.index("<footer"):flow.index("</footer>") + 9]
-DEMO = "/elements/book-a-demo/"
+DEMO = "/book-a-demo/"
 
 # ── The day ──────────────────────────────────────────────────────────────
 ROWS = [

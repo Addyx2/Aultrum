@@ -71,7 +71,7 @@ def tile(key, cls, head, art, *_):
 def dialog(key, cls, head, art, lead, points, second):
     names = '<p class="pz-n">These are other companies’ products. Aultrum isn’t partnered with them.</p>' if key == "records" else ""
     look = cls.split()[-1]
-    return f'<dialog class="pz-d" id="pz-{key}" aria-labelledby="pz-{key}-h"><div class="pz-in"><button type="button" class="pz-x" data-close aria-label="Close">{CLOSE}</button><div class="pz-top"><div><h3 id="pz-{key}-h">{head}</h3><p>{lead}</p><div class="pz-go"><a href="/persona/">Explore Persona</a><a href="/elements/book-a-demo/">Book a demo</a></div></div><div><ul>{"".join(f"<li>{p}</li>" for p in points)}</ul>{names}</div></div><div class="pz-two" aria-hidden="true"><div class="pz-a {look}">{art}</div><div class="pz-a {"blue" if look in ("art", "mint", "full", "sand") else "pale"}">{second}</div></div></div></dialog>'
+    return f'<dialog class="pz-d" id="pz-{key}" aria-labelledby="pz-{key}-h"><div class="pz-in"><button type="button" class="pz-x" data-close aria-label="Close">{CLOSE}</button><div class="pz-top"><div><h3 id="pz-{key}-h">{head}</h3><p>{lead}</p><div class="pz-go"><a href="/persona/">Explore Persona</a><a href="/book-a-demo/">Book a demo</a></div></div><div><ul>{"".join(f"<li>{p}</li>" for p in points)}</ul>{names}</div></div><div class="pz-two" aria-hidden="true"><div class="pz-a {look}">{art}</div><div class="pz-a {"blue" if look in ("art", "mint", "full", "sand") else "pale"}">{second}</div></div></div></dialog>'
 
 
 SECTION = f'''<!-- PERSONA: written by scripts/persona_section.py -->

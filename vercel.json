@@ -12,12 +12,27 @@
     },
     {
       "source": "/canvas/book-a-demo",
-      "destination": "/elements/book-a-demo/",
+      "destination": "/book-a-demo/",
       "permanent": true
     },
     {
       "source": "/canvas/book-a-demo/",
-      "destination": "/elements/book-a-demo/",
+      "destination": "/book-a-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/elements/book-a-demo",
+      "destination": "/book-a-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/elements/book-a-demo/",
+      "destination": "/book-a-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/elements/book-a-demo/index.html",
+      "destination": "/book-a-demo/",
       "permanent": true
     },
     {
