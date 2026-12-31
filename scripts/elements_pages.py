@@ -60,6 +60,8 @@ H2 = "font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracki
 H2_WHITE = "font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight"
 BTN = "inline-flex items-center justify-center gap-1.5 bg-ink-primary text-on-primary font-body-sm px-5 py-3 rounded-full hover:bg-primary-container transition-all"
 ARROW = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>'
+# Aultrum's signature: the grid on every solid colour band. Keep it.
+GRID = '<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none"><div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 32px 32px;"></div></div>'
 SHADOW = "shadow-[0_28px_70px_-24px_rgba(0,16,90,0.55)]"
 
 
@@ -92,7 +94,7 @@ def feature(id, title, body, items, image, flip=False):
 
 
 def cta_band(title, text, second, primary=None):
-    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{primary[0] if primary else DEMO}"><span>{primary[1] if primary else "Book a demo"}</span></a>{second}</div></div></section>'''
+    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{primary[0] if primary else DEMO}"><span>{primary[1] if primary else "Book a demo"}</span></a>{second}</div></div></section>'''
 
 
 def main_wrap(inner):
@@ -198,7 +200,7 @@ overview = main_wrap(f'''
 {cell("hub", "", "On its own", "In the Elements app, alongside the systems you already have.")}
 {cell("badge", "", "Inside Flowstate or Pleasant", "Next to your shifts, carers and clients, with the same sign-in.")}
 </div></div></section>
-<section id="custom" class="w-full scroll-mt-20 relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<section id="custom" class="w-full scroll-mt-20 relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 <div class="lg:col-span-8 flex flex-col items-start gap-4 min-w-0"><h2 class="{H2_WHITE}">Have an idea? Let’s talk about building it.</h2><p class="font-body-lg text-white/80">Tell us the workflow you wish you had. If it’s a good fit, we can build it as an add-on for your organisation.</p>{check_list(["Private to your organisation", "The same signed links and event history as Gateway and Peak", "Connects to the systems you already use"], dark=True)}<a class="mt-2 inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-all" href="{DEMO}"><span>Talk to us about a build</span></a></div>
 </div></section>
 {feature("console", "One place for both.", "The Elements app will hold Gateway’s inbox, Peak’s rewards and your team.", ["An inbox of enquiries and messages to follow up", "Carers see their own points and ask for rewards", "Your team, with the systems you connect"], frame("app.jpg", "An early look at Gateway in the Elements app: conversations to follow up, and those waiting for a person"), flip=True)}

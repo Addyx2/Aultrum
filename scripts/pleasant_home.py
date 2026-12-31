@@ -52,6 +52,8 @@ W = "max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg"
 BAND, CTA, DEEP = "#4c1d95", "#5b21b6", "#2e1065"
 SOFT = "#e9d5ff"
 ARROW = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>'
+# Aultrum's signature: the grid on every solid colour band. Keep it.
+GRID = '<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none"><div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 32px 32px;"></div></div>'
 
 
 def frame(src, alt, w=2880, h=1800):
@@ -116,7 +118,7 @@ body = f'''<main class="w-full pt-16 bg-surface"><div class="flex flex-col w-ful
 {frame("oversight.jpg", "Pleasant's Oversight dashboard, showing the Needs attention list and today's numbers")}
 </section>
 <!-- One closed loop -->
-<section class="w-full relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} pt-16 md:pt-24 pb-16 md:pb-24">
+<section class="w-full relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} pt-16 md:pt-24 pb-16 md:pb-24">
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"><div class="max-w-2xl"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">From a shift request to a paid invoice, without re-keying anything.</h2></div><p class="font-body-md text-white/80 max-w-md">Most agencies stitch together a rota tool, a timesheet app, payroll software and a spreadsheet of invoices. Pleasant is one record from start to finish, so your margin is visible the moment a carer clocks in.</p></div>
 <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">{"".join(step(*s) for s in LOOP)}</ol>
 </div></section>
@@ -152,7 +154,7 @@ body = f'''<main class="w-full pt-16 bg-surface"><div class="flex flex-col w-ful
 {cell("lock", "", "Session security", "Sign-in lockout, revocable sessions and “sign out of all devices”.")}
 </div></div></section>
 <!-- CTA -->
-<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">See Pleasant run your week.</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">A short demo with real workflows: a shift request, a clock-in, a signed timesheet, a payroll run and an invoice.</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="/pleasant/pricing/"><span>From £149 a month</span></a></div></div></section>
+<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">See Pleasant run your week.</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">A short demo with real workflows: a shift request, a clock-in, a signed timesheet, a payroll run and an invoice.</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="/pleasant/pricing/"><span>From £149 a month</span></a></div></div></section>
 </div></main>'''
 
 write(OUT, "Pleasant · The operating system for care staffing agencies | Aultrum", "Pleasant runs rota, compliance, timesheets, payroll and client invoicing for care staffing agencies, with Persona to help.", "product", body)
@@ -171,7 +173,7 @@ def hero(title, lead, extra=""):
 
 
 def cta_band(title, text):
-    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="mailto:{CONTACT}?subject=Pleasant"><span>Contact Sales</span></a></div></div></section>'''
+    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="mailto:{CONTACT}?subject=Pleasant"><span>Contact Sales</span></a></div></div></section>'''
 
 
 def main_wrap(inner):
@@ -225,7 +227,7 @@ faq = "".join(f'''<details class="group border-t border-border-editorial py-5"><
 pricing_main = main_wrap(
     hero("Simple pricing that scales with your agency.", "One platform replacing roster, timesheet, payroll and invoicing tools, priced per active carer, so you only pay for carers who actually worked.", toggle)
     + f'''<section class="w-full pb-16 md:pb-24 {W}"><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">{"".join(plan_card(*p) for p in PLANS)}</div><p class="font-body-sm text-body-sm text-ink-muted mt-6">Prices exclude VAT.</p></section>
-<section class="w-full relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+<section class="w-full relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 <div><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">What it costs to piece it together.</h2><p class="font-body-md text-white/80 mt-4 max-w-md">Four separate tools mean four bills, four logins and hours to match up. These are our rough estimates, so compare them with what you pay now.</p></div>
 <div class="border-t border-white/40 font-body-md">{compare}<div class="flex justify-between gap-4 py-3.5 border-b border-white/15 text-white"><span>Typical 3–4 tool stack</span><span class="shrink-0">≈ £550–£900/mo</span></div><div class="flex justify-between gap-4 py-3.5 text-[{SOFT}] font-medium"><span>Pleasant: matching, payroll and billing</span><span class="shrink-0">from £524/mo</span></div></div>
 </div></section>
