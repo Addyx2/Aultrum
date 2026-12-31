@@ -143,40 +143,6 @@
 
   /* --- World Class Enhancements --- */
   
-  /* Cinematic Film Grain */
-  body::after {
-    content: "";
-    position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 9999;
-    mix-blend-mode: overlay;
-  }
-
-  /* Spotlight Hover Effect */
-  .glass-card {
-    --mouse-x: -1000px;
-    --mouse-y: -1000px;
-  }
-  .glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(198, 198, 204, 0.08), transparent 40%);
-    z-index: -1;
-    transition: opacity 0.3s;
-    opacity: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  .glass-card:hover::before {
-    opacity: 1;
-  }
 
   /* Reveal on Scroll */
   .reveal-on-scroll {

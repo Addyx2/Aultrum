@@ -52,19 +52,14 @@ W = "max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg"
 BAND, CTA, DEEP = "#4c1d95", "#5b21b6", "#2e1065"
 SOFT = "#e9d5ff"
 ARROW = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>'
-GRID = '<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none"><div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 32px 32px;"></div></div>'
-
-
-def chip(t):
-    return f'<span class="px-2.5 py-1 bg-surface rounded-full text-ink-secondary font-label-mono text-label-mono border border-border-editorial">{t}</span>'
 
 
 def frame(src, alt, w=2880, h=1800):
-    return f'<figure class="min-w-0 bg-surface-container-low border border-border-editorial rounded-xl p-2 shadow-sm"><img class="w-full h-auto rounded-lg border border-border-editorial" src="/pleasant/img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
+    return f'<figure class="min-w-0"><img class="w-full h-auto rounded-xl border border-border-editorial" src="/pleasant/img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
 
 def check_list(items):
-    return '<ul class="w-full">' + "".join(f'<li class="flex gap-3 py-3 border-t border-border-editorial"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-md text-ink-dark">{i}</span></li>' for i in items) + "</ul>"
+    return '<ul class="w-full">' + "".join(f'<li class="py-3 border-t border-border-editorial font-body-md text-body-md text-ink-dark">{i}</li>' for i in items) + "</ul>"
 
 
 def feature(id, title, body, items, image, flip=False):
@@ -74,20 +69,15 @@ def feature(id, title, body, items, image, flip=False):
 
 
 def step(n, title, text):
-    return f'<div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-xl flex flex-col shadow-sm"><div class="font-stat-number text-stat-number text-white tracking-tight">{n}</div><div class="font-headline-sm text-headline-sm text-[{SOFT}] mt-2 uppercase">{title}</div><p class="font-body-sm text-white/75 mt-6">{text}</p></div>'
+    return f'<li class="border-t border-white/40 pt-5"><h3 class="font-headline-md text-headline-sm md:text-headline-md text-white">{title}</h3><p class="font-body-md text-body-md text-white/80 mt-2 max-w-[40ch]">{text}</p></li>'
 
 
-def element(id, icon, label, name, text, chips):
-    return f'''<div class="group relative bg-surface-container-low rounded-xl p-8 flex flex-col justify-between transition-all hover:bg-surface-container shadow-sm border border-border-editorial">
-<div><div class="flex items-center justify-between mb-6"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-ink-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">{icon}</span></span><div><h3 class="font-headline-md text-headline-sm md:text-headline-md text-ink-dark">{name}</h3></div></div></div>
-<p class="font-body-md text-ink-muted mb-6">{text}</p><div class="flex flex-wrap gap-2 mb-8">{"".join(chip(c) for c in chips)}</div></div>
-<div class="pt-6 border-t border-border-editorial flex items-center justify-between"><a class="inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary group-hover:translate-x-1 transition-transform" href="/elements/#{id}"><span>EXPLORE {name.upper()}</span>{ARROW}</a></div>
-</div>'''
+def element(id, name, text):
+    return f'''<div class="border-t border-ink-primary pt-6"><h3 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-primary tracking-tight">{name}</h3><p class="font-body-lg text-body-lg text-ink-muted mt-3 mb-5">{text}</p><a class="font-body-sm text-body-sm font-medium text-ink-primary hover:underline" href="/elements/#{id}">Read about {name}</a></div>'''
 
 
 def cell(icon, label, title, text):
-    lab = f'<span class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider">{label}</span>' if label else ""
-    return f'<div class="bg-surface-container-lowest p-6 md:p-8 flex flex-col gap-3"><span class="material-symbols-outlined text-[22px] text-ink-primary" aria-hidden="true">{icon}</span>{lab}<h3 class="font-headline-sm text-headline-sm text-ink-dark">{title}</h3><p class="font-body-md text-ink-muted">{text}</p></div>'
+    return f'<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{title}</h3><p class="font-body-md text-body-md text-ink-muted max-w-[44ch]">{text}</p></div>'
 
 
 LOOP = [
@@ -100,9 +90,9 @@ LOOP = [
 ]
 
 PUSHBOTS = r'''<!-- Pushbots -->
-<section id="pushbots" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"><div class="lg:col-span-6 flex flex-col items-start gap-4 min-w-0"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Meet Pushbots.</h2><p class="font-body-lg text-body-lg text-ink-muted">Run Pleasant by text. Your carers and your office text one number, and the work gets done in Pleasant.</p><ul class="w-full"><li class="flex gap-3 py-3 border-t border-border-editorial"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-md text-ink-dark">Texts open shifts to carers who are cleared for them, a few at a time, and books the first to reply YES</span></li><li class="flex gap-3 py-3 border-t border-border-editorial"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-md text-ink-dark">Answers each carer's questions about their shifts, offers and timesheets, as them and only them</span></li><li class="flex gap-3 py-3 border-t border-border-editorial"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-md text-ink-dark">Takes jobs from your office by text, such as "fill tomorrow's night", and waits for a YES code before acting</span></li><li class="flex gap-3 py-3 border-t border-border-editorial"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-md text-ink-dark">Its own UK mobile number, set up automatically, with every text kept in Pleasant</span></li></ul></div>
+<section id="pushbots" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"><div class="lg:col-span-6 flex flex-col items-start gap-4 min-w-0"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Meet Pushbots.</h2><p class="font-body-lg text-body-lg text-ink-muted">Run Pleasant by text. Your carers and your office text one number, and the work gets done in Pleasant.</p><ul class="w-full"><li class="py-3 border-t border-border-editorial font-body-md text-body-md text-ink-dark">Texts open shifts to carers who are cleared for them, a few at a time, and books the first to reply YES</li><li class="py-3 border-t border-border-editorial font-body-md text-body-md text-ink-dark">Answers each carer's questions about their shifts, offers and timesheets, as them and only them</li><li class="py-3 border-t border-border-editorial font-body-md text-body-md text-ink-dark">Takes jobs from your office by text, such as "fill tomorrow's night", and waits for a YES code before acting</li><li class="py-3 border-t border-border-editorial font-body-md text-body-md text-ink-dark">Its own UK mobile number, set up automatically, with every text kept in Pleasant</li></ul></div>
 <div class="lg:col-span-6 min-w-0"><div class="bg-[#4c1d95] rounded-xl p-6 md:p-8 shadow-sm text-white"><h3 class="font-headline-sm text-[22px] md:text-[26px] leading-tight tracking-tight">Get a text from our Pushbot, then text it back.</h3><p class="font-body-md text-white/80 mt-2">Ask it anything about how Pushbots work.</p>
-<form id="pushbot-trial" class="mt-6 flex flex-col sm:flex-row gap-3" action="https://pleasant.aultrum.co.uk/api/public/pushbot-trial" method="post"><label class="sr-only" for="pushbot-phone">Your mobile number</label><input class="w-full min-w-0 bg-white text-ink-dark rounded-full px-5 py-3 font-body-md placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-[#a78bfa]" id="pushbot-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07700 900123" required><input class="hidden" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="inline-flex items-center justify-center gap-1.5 bg-white text-ink-primary font-body-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-all shrink-0 cursor-pointer disabled:opacity-60" type="submit"><span>Text me</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></button></form>
+<form id="pushbot-trial" class="mt-6 flex flex-col sm:flex-row gap-3" action="https://pleasant.aultrum.co.uk/api/public/pushbot-trial" method="post"><label class="sr-only" for="pushbot-phone">Your mobile number</label><input class="w-full min-w-0 bg-white text-ink-dark rounded-full px-5 py-3 font-body-md placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-[#a78bfa]" id="pushbot-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07700 900123" required><input class="hidden" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="inline-flex items-center justify-center gap-1.5 bg-white text-ink-primary font-body-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-all shrink-0 cursor-pointer disabled:opacity-60" type="submit"><span>Text me</span></button></form>
 <p id="pushbot-trial-status" class="mt-3 font-body-sm text-[#ddd6fe] min-h-[1.25rem]" role="status" aria-live="polite"></p><p class="font-body-sm text-white/60 mt-2">UK mobiles only. Reply STOP to stop. We use your number only to text you about this trial.</p></div></div></div>
 <script>(()=>{const f=document.getElementById("pushbot-trial"),out=document.getElementById("pushbot-trial-status");if(!f||!out)return;const q=new URLSearchParams(location.search);if(q.get("pushbot")&&q.get("note"))out.textContent=q.get("note");f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;out.textContent="Sending…";try{const r=await fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:f.phone.value,company_site:f.company_site.value})});const j=await r.json().catch(()=>({}));out.textContent=j.message||(r.ok?"Sent. Check your phone.":"That didn't work. Please try again.");if(r.ok)f.reset();}catch{out.textContent="That didn't work. Please try again.";}finally{b.disabled=false;}});})();</script></section>
 '''
@@ -118,7 +108,7 @@ body = f'''<main class="w-full pt-16 bg-surface"><div class="flex flex-col w-ful
 <form class="flex-1 flex items-center bg-surface-container-lowest rounded-full p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ink-primary min-w-0" action="{DEMO}" method="get">
 <label class="sr-only" for="work-email">Work email</label>
 <input class="w-full min-w-0 bg-transparent px-4 py-2 font-body-md text-ink-dark placeholder:text-ink-muted focus:outline-none" id="work-email" name="email" placeholder="Enter your work email..." required type="email">
-<button class="inline-flex items-center justify-center gap-1.5 bg-ink-primary text-on-primary font-body-sm px-5 py-2.5 rounded-full hover:bg-primary-container transition-all shrink-0 cursor-pointer" type="submit"><span>Book a demo</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></button>
+<button class="inline-flex items-center justify-center gap-1.5 bg-ink-primary text-on-primary font-body-sm px-5 py-2.5 rounded-full hover:bg-primary-container transition-all shrink-0 cursor-pointer" type="submit"><span>Book a demo</span></button>
 </form>
 <a class="inline-flex items-center justify-center font-body-sm text-ink-primary hover:text-ink-dark px-4 py-3 rounded-full transition-colors font-medium text-center" href="/pleasant/pricing/">See pricing</a>
 </div>
@@ -126,9 +116,9 @@ body = f'''<main class="w-full pt-16 bg-surface"><div class="flex flex-col w-ful
 {frame("oversight.jpg", "Pleasant's Oversight dashboard, showing the Needs attention list and today's numbers")}
 </section>
 <!-- One closed loop -->
-<section class="w-full relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} pt-16 md:pt-24 pb-16 md:pb-24">
+<section class="w-full relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} pt-16 md:pt-24 pb-16 md:pb-24">
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"><div class="max-w-2xl"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">From a shift request to a paid invoice, without re-keying anything.</h2></div><p class="font-body-md text-white/80 max-w-md">Most agencies stitch together a rota tool, a timesheet app, payroll software and a spreadsheet of invoices. Pleasant is one record from start to finish, so your margin is visible the moment a carer clocks in.</p></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">{"".join(step(*s) for s in LOOP)}</div>
+<ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">{"".join(step(*s) for s in LOOP)}</ol>
 </div></section>
 {feature("oversight", "Know what needs you before the phone rings.", "Oversight opens on the problems, most urgent first, each with the button that fixes it.", ["Shifts starting in the next 48 hours with no carer, and unattended shifts", "Carers who aren't cleared to work: missing or expired DBS or right to work", "Clients missing a rate card or a timesheet signatory", "Timesheets to approve, and overdue invoices for admins", "Cover for the next 7 days, compared with the last 7"], '<div class="max-w-[300px] mx-auto">' + frame("mobile.jpg", "The Needs attention list on a phone", 780, 1688) + "</div>", flip=True)}
 {feature("clients", "Clients are organisations, not names on a list.", "Every care home and provider has its units or branches, its contacts and its own rate card, so every shift is priced and signed off correctly.", ["Rate cards by role: day, night, weekend, bank holiday and a flat sleep-in charge", "Rates for the whole client or for one unit", "Named signatories approve timesheets through a 24-hour Pleasant Link", "Framework or PO references and payment terms on every invoice"], frame("client.jpg", "A client in Pleasant with its rate card, Pleasant Link and contacts"))}
@@ -138,31 +128,31 @@ body = f'''<main class="w-full pt-16 bg-surface"><div class="flex flex-col w-ful
 <!-- Elements inside Pleasant -->
 <section id="elements" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="{W} py-16 md:py-24">
 <div class="max-w-2xl mb-12"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Two add-ons, coming later.</h2><p class="font-body-lg text-ink-muted mt-3">Gateway and Peak will work inside Pleasant, with the same carers, clients and shifts. They aren’t available yet.</p></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-{element("gateway", "call", "", "Gateway", "An AI receptionist for calls, texts and web chat. It will take down each enquiry and pass it to your team.", ["CALLS", "TEXTS", "WEB CHAT"])}
-{element("peak", "workspace_premium", "", "Peak", "Recognition for good work. Carers will earn points for shifts, punctuality and praise, and choose a reward.", ["EARN POINTS", "PRAISE", "REWARDS"])}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14">
+{element("gateway", "Gateway", "An AI receptionist for calls, texts and web chat. It will take down each enquiry and pass it to your team.")}
+{element("peak", "Peak", "Recognition for good work. Carers will earn points for shifts, punctuality and praise, and choose a reward.")}
 </div></div></section>
 <!-- First layers of quality care -->
 <section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24">
 <div class="max-w-2xl mb-12"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Built on the first layers of quality care.</h2><p class="font-body-lg text-ink-muted mt-3">Pleasant starts where care must start: does this carer have the skills, the checks and the rest for this shift?</p></div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
 {cell("school", "", "Competence", "Skills matched to this client's needs, not just credentials held. Anchored in the Care Certificate, the RQF, the Core Skills Training Framework and NICE guidance.")}
 {cell("verified_user", "", "Compliance", "A gate, not a trade-off. DBS, right to work and training are checked on every carer, and gaps surface before anyone is booked.")}
 {cell("health_and_safety", "", "Shift Readiness", "Protecting the carer's capacity to care is protecting the client. Pleasant already refuses overlapping bookings; fatigue-aware readiness is next.")}
 </div>
-<a class="inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary hover:translate-x-1 transition-transform mt-8" href="/manifesto.html"><span>READ THE AULTRUM MANIFESTO</span>{ARROW}</a>
+<a class="inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary mt-8" href="/manifesto.html"><span>Read the Aultrum manifesto</span>{ARROW}</a>
 </div></section>
 <!-- Security -->
 <section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24">
 <div class="max-w-2xl mb-12"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight">Secure and accountable by design.</h2></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
 {cell("admin_panel_settings", "", "Roles and permissions", "Admins, managers and carers each see only what their role allows, enforced on the server.")}
 {cell("history", "", "Full audit trail", "Sign-ins, approvals, payroll, invoices, exports and every change made through Assist are recorded.")}
 {cell("shield_lock", "", "Kept separate", "Each agency’s worker and client data is kept apart from every other agency’s.")}
 {cell("lock", "", "Session security", "Sign-in lockout, revocable sessions and “sign out of all devices”.")}
 </div></div></section>
 <!-- CTA -->
-<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">See Pleasant run your week.</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">A short demo with real workflows: a shift request, a clock-in, a signed timesheet, a payroll run and an invoice.</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span>{ARROW}</a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="/pleasant/pricing/"><span>From £149 a month</span></a></div></div></section>
+<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">See Pleasant run your week.</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">A short demo with real workflows: a shift request, a clock-in, a signed timesheet, a payroll run and an invoice.</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="/pleasant/pricing/"><span>From £149 a month</span></a></div></div></section>
 </div></main>'''
 
 write(OUT, "Pleasant · The operating system for care staffing agencies | Aultrum", "Pleasant runs rota, compliance, timesheets, payroll and client invoicing for care staffing agencies, with Persona to help.", "product", body)
@@ -181,7 +171,7 @@ def hero(title, lead, extra=""):
 
 
 def cta_band(title, text):
-    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span>{ARROW}</a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="mailto:{CONTACT}?subject=Pleasant"><span>Contact Sales</span></a></div></div></section>'''
+    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{DEMO}"><span>Book a demo</span></a><a class="inline-flex items-center justify-center font-body-sm font-medium text-white hover:bg-white/10 border border-white/30 px-8 py-3.5 rounded-full transition-all" href="mailto:{CONTACT}?subject=Pleasant"><span>Contact Sales</span></a></div></div></section>'''
 
 
 def main_wrap(inner):
@@ -210,20 +200,20 @@ FAQ = [
 def plan_card(name, tagline, monthly, seats, popular, features):
     enterprise = name == "Enterprise"
     border = "border-ink-primary ring-1 ring-ink-primary" if popular else "border-border-editorial"
-    badge = '<span class="absolute -top-3 left-6 px-2.5 py-1 rounded-full bg-ink-primary text-on-primary font-label-mono text-[10px] tracking-wider uppercase">Most popular</span>' if popular else ""
+    badge = ' <span class="font-body-sm text-body-sm font-medium text-ink-primary">Most popular</span>' if popular else ""
     price = f'<span class="font-stat-number text-stat-number text-ink-dark" data-monthly="{monthly}">£{monthly:,}</span>' if not enterprise else f'<span class="font-stat-number text-stat-number text-ink-dark">£{monthly:,}</span><span class="font-body-sm text-ink-muted ml-1">from</span>'
     note = '<span data-billing-note>per month</span>' if not enterprise else "per month"
     href = f"mailto:{CONTACT}?subject=Pleasant%20Enterprise" if enterprise else DEMO
     label = "Contact us" if enterprise else "Book a demo"
-    items = "".join(f'<li class="flex gap-2.5 py-2"><span class="material-symbols-outlined text-[18px] text-ink-primary shrink-0" aria-hidden="true">check</span><span class="font-body-sm text-body-sm text-ink-dark">{f}</span></li>' for f in features)
-    return f'''<div class="relative flex flex-col bg-surface-container-low rounded-xl p-6 md:p-8 border {border} shadow-sm min-w-0">{badge}
-<h3 class="font-headline-md text-headline-sm md:text-headline-md text-ink-dark">{name}</h3><p class="font-body-sm text-body-sm text-ink-muted mt-1 min-h-[36px]">{tagline}</p>
-<p class="mt-6">{price}</p><p class="font-body-sm text-body-sm text-ink-muted">{note}</p><p class="font-label-mono text-label-mono text-ink-secondary mt-1">{seats}</p>
+    items = "".join(f'<li class="py-2 font-body-sm text-body-sm text-ink-dark">{f}</li>' for f in features)
+    return f'''<div class="relative flex flex-col bg-surface-container-low rounded-xl p-6 md:p-8 border {border} min-w-0">
+<div class="flex items-baseline justify-between gap-3"><h3 class="font-headline-md text-headline-sm md:text-headline-md text-ink-dark">{name}</h3>{badge}</div><p class="font-body-sm text-body-sm text-ink-muted mt-1 min-h-[36px]">{tagline}</p>
+<p class="mt-6">{price}</p><p class="font-body-sm text-body-sm text-ink-muted">{note}</p><p class="font-body-sm text-body-sm text-ink-secondary mt-1">{seats}</p>
 <a class="{BTN if popular else BTN_LINE} mt-6" href="{href}">{label}</a>
 <ul class="mt-6 pt-4 border-t border-border-editorial">{items}</ul></div>'''
 
 
-toggle = '''<div class="mt-6 inline-flex rounded-full border border-border-editorial bg-surface-container-lowest p-1 font-body-sm text-body-sm" role="group" aria-label="Billing period"><button type="button" data-billing="monthly" aria-pressed="true" class="rounded-full px-4 py-1.5 transition-colors">Monthly</button><button type="button" data-billing="annual" aria-pressed="false" class="rounded-full px-4 py-1.5 transition-colors">Annual <span class="text-ink-primary">−17%</span></button></div>'''
+toggle = '''<div class="mt-6 inline-flex gap-6 font-body-md text-body-md" role="group" aria-label="Billing period"><button type="button" data-billing="monthly" aria-pressed="true" class="py-1.5 border-b-2 transition-colors">Monthly</button><button type="button" data-billing="annual" aria-pressed="false" class="py-1.5 border-b-2 transition-colors">Annual <span class="text-ink-primary">−17%</span></button></div>'''
 compare = "".join(f'<div class="flex justify-between gap-4 py-3.5 border-b border-white/15"><span class="text-white/85">{t}</span><span class="text-white/70 shrink-0">{c}</span></div>' for t, c in [("Roster and scheduling", "≈ £150/mo"), ("Time and attendance, timesheets", "≈ £100/mo"), ("UK payroll run", "≈ £200/mo"), ("Client invoicing", "≈ £100/mo")])
 addons = "".join(cell(i, "", t, b) for i, t, b in [
     ("group_add", "Extra active carers", "£4 per extra carer a month on Pro, £3 on Scale. Only carers who worked count."),
@@ -235,15 +225,15 @@ faq = "".join(f'''<details class="group border-t border-border-editorial py-5"><
 pricing_main = main_wrap(
     hero("Simple pricing that scales with your agency.", "One platform replacing roster, timesheet, payroll and invoicing tools, priced per active carer, so you only pay for carers who actually worked.", toggle)
     + f'''<section class="w-full pb-16 md:pb-24 {W}"><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">{"".join(plan_card(*p) for p in PLANS)}</div><p class="font-body-sm text-body-sm text-ink-muted mt-6">Prices exclude VAT.</p></section>
-<section class="w-full relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+<section class="w-full relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 <div><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">What it costs to piece it together.</h2><p class="font-body-md text-white/80 mt-4 max-w-md">Four separate tools mean four bills, four logins and hours to match up. These are our rough estimates, so compare them with what you pay now.</p></div>
-<div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-6 py-2 font-body-md">{compare}<div class="flex justify-between gap-4 py-3.5 border-b border-white/15 text-white"><span>Typical 3–4 tool stack</span><span class="shrink-0">≈ £550–£900/mo</span></div><div class="flex justify-between gap-4 py-3.5 text-[{SOFT}] font-medium"><span>Pleasant: matching, payroll and billing</span><span class="shrink-0">from £524/mo</span></div></div>
+<div class="border-t border-white/40 font-body-md">{compare}<div class="flex justify-between gap-4 py-3.5 border-b border-white/15 text-white"><span>Typical 3–4 tool stack</span><span class="shrink-0">≈ £550–£900/mo</span></div><div class="flex justify-between gap-4 py-3.5 text-[{SOFT}] font-medium"><span>Pleasant: matching, payroll and billing</span><span class="shrink-0">from £524/mo</span></div></div>
 </div></section>
-<section class="w-full {W} py-16 md:py-24"><div class="max-w-2xl mb-12"><h2 class="{H2}">Add-ons.</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">{addons}</div></section>
-<section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10"><div class="lg:col-span-4"><h2 class="{H2}">Questions, answered.</h2><a class="inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary mt-6 hover:translate-x-1 transition-transform" href="mailto:{CONTACT}?subject=Pleasant%20pricing"><span>ASK ABOUT PRICING</span>{ARROW}</a></div><div class="lg:col-span-8 border-b border-border-editorial">{faq}</div></div></section>'''
+<section class="w-full {W} py-16 md:py-24"><div class="max-w-2xl mb-12"><h2 class="{H2}">Add-ons.</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">{addons}</div></section>
+<section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10"><div class="lg:col-span-4"><h2 class="{H2}">Questions, answered.</h2><a class="inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary mt-6" href="mailto:{CONTACT}?subject=Pleasant%20pricing"><span>Ask about pricing</span>{ARROW}</a></div><div class="lg:col-span-8 border-b border-border-editorial">{faq}</div></div></section>'''
     + cta_band("See Pleasant run your week.", "A short demo with real workflows: a shift request, a clock-in, a signed timesheet, a payroll run and an invoice.")
 )
-pricing_js = '''<script>(()=>{const btns=[...document.querySelectorAll("[data-billing]")];const set=m=>{for(const b of btns){const on=b.dataset.billing===m;b.setAttribute("aria-pressed",String(on));b.classList.toggle("bg-ink-primary",on);b.classList.toggle("text-on-primary",on);b.classList.toggle("text-ink-muted",!on);}
+pricing_js = '''<script>(()=>{const btns=[...document.querySelectorAll("[data-billing]")];const set=m=>{for(const b of btns){const on=b.dataset.billing===m;b.setAttribute("aria-pressed",String(on));for(const c of ["text-ink-primary","border-ink-primary"])b.classList.toggle(c,on);for(const c of ["text-ink-muted","border-transparent"])b.classList.toggle(c,!on);}
 for(const el of document.querySelectorAll("[data-monthly]")){const v=Number(el.dataset.monthly);el.textContent="£"+(m==="annual"?Math.round(v*0.83):v).toLocaleString("en-GB");}
 for(const el of document.querySelectorAll("[data-billing-note]"))el.textContent=m==="annual"?"per month, billed annually":"per month";};
 btns.forEach(b=>b.addEventListener("click",()=>set(b.dataset.billing)));set("monthly");})();</script>'''
@@ -272,11 +262,6 @@ write(SITE / "public" / "pleasant" / "book-a-demo" / "index.html", "Book a demo 
 
 
 # ---------------------------------------------------------------- Changelog
-TAG = {
-    "New": "bg-ink-primary/10 text-ink-primary",
-    "Improved": "bg-surface-container-highest text-ink-secondary",
-    "Fixed": "bg-[#fdf1d8] text-[#8a5a00]",
-}
 RELEASES = [
     ("24 October 2026", "Persona, Assist and an action-driven Oversight", "oversight.jpg", [
         ("New", "Needs attention", "Oversight now opens on every blocker, most urgent first: uncovered shifts, carers who aren't cleared to work, clients missing a rate card or signatory, overdue invoices and timesheets to approve. Each has the button that fixes it, and client-signed timesheets can be approved right there."),
@@ -302,11 +287,11 @@ RELEASES = [
 
 
 def release(date, title, image, items):
-    rows = "".join(f'<li class="flex flex-col sm:flex-row gap-2 sm:gap-4 py-4 border-t border-border-editorial"><span class="inline-flex h-6 w-[92px] shrink-0 items-center justify-center rounded-full font-label-mono text-[11px] tracking-wider uppercase {TAG[tag]}">{tag}</span><div class="min-w-0"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{name}</h3><p class="font-body-md text-ink-muted mt-1">{text}</p></div></li>' for tag, name, text in items)
+    rows = "".join(f'<li class="flex flex-col sm:flex-row gap-2 sm:gap-4 py-4 border-t border-border-editorial"><span class="w-[92px] shrink-0 font-body-md text-body-md text-ink-muted">{tag}</span><div class="min-w-0"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{name}</h3><p class="font-body-md text-ink-muted mt-1">{text}</p></div></li>' for tag, name, text in items)
     pic = f'<div class="mt-6">{frame(image, title)}</div>' if image else ""
     slug = date.lower().replace(" ", "-")
     return f'''<article id="{slug}" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-4 md:gap-8 border-t border-border-editorial py-12">
-<div class="md:sticky md:top-24 md:self-start"><time class="font-label-mono text-label-mono text-ink-muted uppercase tracking-wider">{date}</time></div>
+<div class="md:sticky md:top-24 md:self-start"><time class="font-body-sm text-body-sm font-medium text-ink-muted">{date}</time></div>
 <div class="min-w-0"><h2 class="{H2}">{title}</h2>{pic}<ul class="mt-6">{rows}</ul></div></article>'''
 
 

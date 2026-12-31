@@ -11,7 +11,7 @@ PAGES = ["manifesto.html", "apply.html", "success.html", "shop.html", "vision.ht
 
 LOGO = '<span class="brand-logo h-6 text-on-surface" aria-hidden="true"></span>'
 LINK = "text-on-surface-variant hover:text-on-surface transition-colors"
-HEAD = "font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mb-4"
+HEAD = "font-label-sm text-label-sm text-on-surface-variant/70 mb-4"
 
 
 def col(title, links):
@@ -34,7 +34,7 @@ FOOTER = f'''<footer class="w-full relative bg-surface-container-lowest border-t
 </div>
 <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 <p class="font-body-md text-body-md text-on-surface-variant/60">© 2026 Aultrum. All rights reserved.</p>
-<a href="/manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-full font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
+<a href="/manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-lg font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
 </div>
 </div>
 </footer>'''

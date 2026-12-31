@@ -22,8 +22,8 @@
 .hl-in .c { background:#fff; border-radius:4.4cqw; box-shadow:0 5cqw 11cqw -6cqw rgba(0,16,90,.55); padding:5.4cqw; }
 .hl-in .s { font-family:Newsreader,Georgia,serif; font-size:7.4cqw; line-height:1.12; letter-spacing:-.01em; }
 .hl-in .q { color:#6b675f; font-size:4.3cqw; }
-.hl-in .g { display:inline-block; border-radius:2cqw; padding:.8cqw 2.4cqw; font-size:4.1cqw; font-weight:500; white-space:nowrap; background:#eceffd; color:#1c2a7a; }
-.hl-in .g.ok { background:#e6f2eb; color:#215c3f; } .hl-in .g.no { background:#efece6; color:#5c5850; } .hl-in .g.wn { background:#f8eedc; color:#7c4f0e; } .hl-in .g.bd { background:#fbe7e0; color:#97290f; }
+.hl-in .g { font-size:4.1cqw; font-weight:500; white-space:nowrap; color:#1c2a7a; }
+.hl-in .g.ok { color:#215c3f; } .hl-in .g.no { color:#5c5850; } .hl-in .g.wn { color:#7c4f0e; } .hl-in .g.bd { color:#97290f; }
 .hl-in .r { display:flex; justify-content:space-between; align-items:center; gap:3cqw; }
 .hl-in .d { width:100%; height:100%; display:block; }
 @media (prefers-reduced-motion:reduce) { .hl-in { transition:none; } .hl-list li:hover .hl-in { transform:none; } }

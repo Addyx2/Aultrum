@@ -18,28 +18,28 @@ footer = home[home.index("<footer") : home.index("</footer>") + 9]
 
 W = "max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg"
 GOLD, GOLD_LIGHT, GOLD_BAND = "#8a6514", "#e6c36a", "#17130a"
-EYEBROW = f"font-label-mono text-label-mono text-[{GOLD}] uppercase tracking-wider"
+LABEL = f"font-body-sm text-body-sm font-medium text-[{GOLD}]"
 H2 = "font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracking-tight"
 LEAD = "font-body-lg text-body-lg text-ink-muted"
 
 
-def section(id, eyebrow, title, intro, inner, border=True):
+def section(id, title, intro, inner, border=True):
     top = "border-t border-border-editorial" if border else ""
     return f'''<section id="{id}" class="w-full scroll-mt-20 {top}"><div class="{W} py-16 md:py-24">
-<div class="max-w-3xl mb-10 flex flex-col gap-3"><p class="{EYEBROW}">{eyebrow}</p><h2 class="{H2}">{title}</h2>{f'<p class="{LEAD}">{intro}</p>' if intro else ""}</div>
+<div class="max-w-3xl mb-10 flex flex-col gap-3"><h2 class="{H2}">{title}</h2>{f'<p class="{LEAD}">{intro}</p>' if intro else ""}</div>
 {inner}
 </div></section>'''
 
 
 def table(heads, rows):
-    th = "".join(f'<th class="text-left font-label-mono text-label-mono uppercase tracking-wider text-ink-muted px-4 py-3">{h}</th>' for h in heads)
+    th = "".join(f'<th class="text-left font-body-sm text-body-sm font-medium text-ink-muted px-4 py-3">{h}</th>' for h in heads)
     tr = "".join("<tr class=\"border-t border-border-editorial align-top\">" + "".join(f'<td class="px-4 py-4 font-body-md text-ink-dark {"font-medium" if i == 0 else "text-ink-muted"}">{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
     return f'<div class="overflow-x-auto rounded-xl border border-border-editorial bg-surface-container-lowest"><table class="w-full min-w-[720px]"><thead class="bg-surface-container-low"><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
 def cards(items, cols="md:grid-cols-2 lg:grid-cols-3"):
-    cells = "".join(f'<div class="bg-surface flex flex-col gap-2 p-6 md:p-8"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{t}</h3><p class="font-body-md text-ink-muted">{b}</p></div>' for t, b in items)
-    return f'<div class="grid grid-cols-1 {cols} gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">{cells}</div>'
+    cells = "".join(f'<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{t}</h3><p class="font-body-md text-ink-muted">{b}</p></div>' for t, b in items)
+    return f'<div class="grid grid-cols-1 {cols} gap-x-8 gap-y-10">{cells}</div>'
 
 
 PRINCIPLES = [
@@ -68,52 +68,50 @@ EXAMPLES = [
 
 hero = f'''<section class="w-full pt-10 pb-16 md:pt-16 md:pb-24 {W}">
 <div class="max-w-4xl flex flex-col items-start gap-space-md">
-<p class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[{GOLD}]/30 bg-[{GOLD_LIGHT}]/15 {EYEBROW}"><span class="w-1.5 h-1.5 rounded-full bg-[{GOLD}]"></span>Mantle · The golden foundation</p>
 <h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-dark tracking-tight">Everyone has a <span class="text-[{GOLD}]">duty of care.</span></h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-1">Mantle is the foundation beneath everything Aultrum builds. Care is a duty we all carry. AI does not carry it for us. It is a means to deliver care more accurately, and with more insight.</p>
 <div class="w-full max-w-2xl mt-6 pt-6 border-t border-[{GOLD}]/30 grid grid-cols-1 sm:grid-cols-3 gap-4">
-<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#principles"><span class="block {EYEBROW}">01</span>Our principles</a>
-<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#time">
-<span class="block {EYEBROW}">02</span>Time changes people</a>
-<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#research"><span class="block {EYEBROW}">03</span>The research</a>
+<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#principles">Our principles</a>
+<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#time">Time changes people</a>
+<a class="font-body-sm text-ink-dark hover:text-[{GOLD}]" href="#research">The research</a>
 </div>
 </div></section>'''
 
 principles = f'''<section id="principles" class="w-full scroll-mt-20 relative overflow-hidden bg-[{GOLD_BAND}]"><div class="{W} py-16 md:py-24">
-<div class="max-w-3xl mb-12 flex flex-col gap-3"><p class="font-label-mono text-label-mono text-[{GOLD_LIGHT}] uppercase tracking-wider">Principles</p><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">The duty is ours. AI helps us meet it.</h2><p class="font-body-lg text-white/70">Six rules every Aultrum product is held to, from the first line of code to the last phone call.</p></div>
-<ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10 rounded-xl overflow-hidden">{"".join(f'<li class="bg-[{GOLD_BAND}] p-6 md:p-8 flex flex-col gap-3"><span class="font-label-mono text-label-mono text-[{GOLD_LIGHT}]">{i:02d}</span><h3 class="font-headline-sm text-headline-sm text-white">{t}</h3><p class="font-body-md text-white/70">{b}</p></li>' for i, (t, b) in enumerate(PRINCIPLES, 1))}</ol>
+<div class="max-w-3xl mb-12 flex flex-col gap-3"><h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight">The duty is ours. AI helps us meet it.</h2><p class="font-body-lg text-white/70">Six rules every Aultrum product is held to, from the first line of code to the last phone call.</p></div>
+<ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">{"".join(f'<li class="border-t border-[{GOLD_LIGHT}]/50 pt-5 flex flex-col gap-3"><h3 class="font-headline-sm text-headline-sm text-white">{t}</h3><p class="font-body-md text-white/70">{b}</p></li>' for t, b in PRINCIPLES)}</ol>
 </div></section>'''
 
-axiom = section("time", "The founding idea", "Time has its effect on people.",
+axiom = section("time", "Time has its effect on people.",
     "This is not a metaphor. Time is the least examined variable in every system that governs people’s lives: care, work, money, health and justice. People change, situations move on, obligations pile up. A system that ignores this ends up holding people to conditions that no longer exist, or crediting them for conditions that never did.",
     table(["Field", "What time does", "What systems do now", "What they should do"], TIME_ROWS)
     + f'<p class="mt-6 max-w-3xl {LEAD}">The common thread: <strong class="text-ink-dark font-medium">every system treats time as a date stamp, not as something that changes the person.</strong> Mantle treats time as the variable itself.</p>', border=False)
 
-deterrent = section("obligations", "Deterrent obligations", "When a record outlives the reason for it.",
+deterrent = section("obligations", "When a record outlives the reason for it.",
     "A deterrent obligation is any requirement or condition placed on a person that lasts beyond its relevance, or was never relevant, and stands in the way of their progress. They are judgements frozen in time, applied to people who are not.",
     cards(EXAMPLES) + f'<p class="mt-6 max-w-3xl {LEAD}">Part of the duty of care is noticing when an obligation has become a deterrent, and producing the evidence that lets someone release it, replace it, or look at it again.</p>')
 
-engine = section("research", "The research", "A model whose main variable is time.",
+engine = section("research", "A model whose main variable is time.",
     "Mantle’s research is building a temporal model: one that learns how a particular person changes over time, how their situation moves on, and how the obligations on them age. It is not a language model, and it is not a prediction engine. We don’t claim to have solved time; we think there is a gap here, and we are testing whether this fills it.",
     f'''<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
-<div class="bg-surface p-6 flex flex-col gap-2"><p class="{EYEBROW}">In</p><p class="font-body-md text-ink-dark">A person’s record over time: what they did, how it was assessed, how it turned out. The field it comes from, and the obligations on them, with when each began.</p></div>
-<div class="bg-surface p-6 flex flex-col gap-2"><p class="{EYEBROW}">Model</p><p class="font-body-md text-ink-dark">How each attribute fades or grows for this person, how long each obligation has been relevant, and whether they are improving, steady, declining or diverging.</p></div>
-<div class="bg-surface p-6 flex flex-col gap-2"><p class="{EYEBROW}">Out</p><p class="font-body-md text-ink-dark">Whether an obligation is still relevant, stale or a deterrent; the person as they are now; a suggestion to keep, release or review; and how confident it is.</p></div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10">
+<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><p class="{LABEL}">What goes in</p><p class="font-body-md text-ink-dark">A person’s record over time: what they did, how it was assessed, how it turned out. The field it comes from, and the obligations on them, with when each began.</p></div>
+<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><p class="{LABEL}">What it works out</p><p class="font-body-md text-ink-dark">How each attribute fades or grows for this person, how long each obligation has been relevant, and whether they are improving, steady, declining or diverging.</p></div>
+<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><p class="{LABEL}">What comes out</p><p class="font-body-md text-ink-dark">Whether an obligation is still relevant, stale or a deterrent; the person as they are now; a suggestion to keep, release or review; and how confident it is.</p></div>
 </div>
 <div class="lg:col-span-5 flex flex-col gap-4">
 <p class="{LEAD}"><strong class="text-ink-dark font-medium">The model does not make decisions. It produces signals.</strong> The people and organisations who use it decide what to do with them.</p>
-<ul class="flex flex-col gap-2 font-body-md text-ink-muted">{"".join(f'<li class="flex gap-2"><span class="text-[{GOLD}]" aria-hidden="true">—</span>{x}</li>' for x in ["Not a general-purpose AI or language model", "Not a “digital twin”: we don’t simulate people, we understand how time changes them", "Not a forecast of behaviour: it reads the time in the evidence that already exists", "Not a compliance tool, though compliance teams can use it"])}</ul>
+<ul class="flex flex-col gap-2 font-body-md text-ink-muted">{"".join(f'<li class="border-t border-border-editorial pt-2">{x}</li>' for x in ["Not a general-purpose AI or language model", "Not a “digital twin”: we don’t simulate people, we understand how time changes them", "Not a forecast of behaviour: it reads the time in the evidence that already exists", "Not a compliance tool, though compliance teams can use it"])}</ul>
 </div></div>''')
 
-in_aultrum = section("aultrum", "In Aultrum", "How the foundation shows up in our products.", "",
+in_aultrum = section("aultrum", "How the foundation shows up in our products.", "",
     cards([
         ("Flowstate", "Rest, lateness and rapport looked at for each coming shift, so coordinators see how things are now."),
         ("Persona", "Associate suggests the next step and says why. A person decides."),
         ("Pleasant", "Training and checks followed as they age, so an expiry is caught before it puts anyone at risk."),
     ]))
 
-why_now = section("now", "Why now", "Three reasons this matters now.", "",
+why_now = section("now", "Three reasons this matters now.", "",
     cards([
         ("One inspection is one day.", "A visit or a yearly review shows a service as it was that day. Care changes in between, and the evidence should keep up."),
         ("AI makes more data, not better judgement.", "Models can write about time but rarely model it. Seeing people as they are now needs a different kind of model."),
@@ -122,7 +120,6 @@ why_now = section("now", "Why now", "Three reasons this matters now.", "",
 
 
 close = f'''<section class="w-full relative overflow-hidden bg-[{GOLD_BAND}] py-20 md:py-28 text-center"><div class="{W} flex flex-col items-center gap-4">
-<p class="font-label-mono text-label-mono text-[{GOLD_LIGHT}] uppercase tracking-wider">Mantle</p>
 <h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">The duty of care is ours. AI just helps us see.</h2>
 <p class="font-body-lg text-white/70 max-w-xl">Read where Aultrum is going, and what we believe about care.</p>
 <div class="flex flex-col sm:flex-row items-center gap-3 mt-4"><a class="inline-flex items-center gap-2 bg-[{GOLD_LIGHT}] text-[{GOLD_BAND}] font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white transition-all" href="/vision.html">Our vision</a><a class="inline-flex items-center gap-2 border border-white/30 text-white font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/10 transition-all" href="/statements/">Statements</a></div>

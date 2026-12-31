@@ -43,7 +43,7 @@ STORY = [
 <div class="prop"><p style="font-size:14px;font-weight:600;color:#2f4a63">Proposed change</p><p style="margin:4px 0 14px">Book Priya Nair on 08:45–09:45 at Mrs A.</p><span class="fake">Confirm</span> <span class="fake ghost">Decline</span></div></div>'''),
     ("08:45", "Priya is at the door.",
      "The visit is on her phone with the time, the address and how to get in. When she clocks in, you see it.",
-     '''<div class="phone"><div><h4>Hello, Priya</h4><p style="color:#64748b;font-size:15px">Thursday 24 December</p><div class="job"><span class="tag" style="background:#eeebff;color:#4a37cf">Next shift</span><h4 style="margin-top:12px">Mrs A.</h4><p style="color:#475569">Home visit · Care assistant</p>
+     '''<div class="phone"><div><h4>Hello, Priya</h4><p style="color:#64748b;font-size:15px">Thursday 24 December</p><div class="job"><span class="tag" style="color:#4a37cf">Next shift</span><h4 style="margin-top:12px">Mrs A.</h4><p style="color:#475569">Home visit · Care assistant</p>
 <p style="background:#f8fafc;border-radius:12px;padding:12px;margin-top:14px;font-variant-numeric:tabular-nums">Today, 08:45–09:45</p><p style="background:#fffbeb;color:#854d0e;border-radius:12px;padding:12px;margin-top:8px;font-size:15px">Key safe by the front door</p><div class="go">Clock in</div></div></div></div>'''),
     ("09:50", "Closed, with a record of who did what.",
      "Each step has a name and a time beside it. Care notes stay in your care-records system.",

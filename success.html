@@ -31,7 +31,7 @@
 
 <body class="font-body-md antialiased selection:bg-primary-container selection:text-primary flex flex-col min-h-screen bg-[#0A0C10]">
 <!-- TopAppBar -->
-<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-sm">
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-white/5 shadow-sm">
 <div class="flex justify-between items-center px-container-padding h-20 max-w-7xl mx-auto w-full">
 <div class="flex items-center gap-3">
 <a href="index.html" class="flex items-center hover:opacity-80 transition-opacity" aria-label="Aultrum home"><span class="brand-logo h-6 text-on-surface" aria-hidden="true"></span></a>
@@ -39,44 +39,31 @@
 <nav class="hidden md:flex items-center gap-8">
 <a class="text-primary font-bold transition-colors duration-300" href="apply.html">Pioneer</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/research/index.html">Research</a>
-<a href="manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-full font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
+<a href="manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-lg font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
 </nav>
 </div>
 </header>
 <main class="relative flex-grow flex items-center justify-center pt-20 overflow-hidden">
-<!-- Background decorative elements -->
-<div class="data-path-bg"></div>
-<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
-<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/5 rounded-full blur-[120px]"></div>
 <!-- Success Content Container -->
 <section class="max-w-4xl mx-auto px-container-padding text-center relative z-10">
-<div class="animate-float">
-<div class="mb-stack-lg inline-flex items-center justify-center w-24 h-24 rounded-full glass-card border border-primary/20 success-glow">
-<span class="material-symbols-outlined text-5xl text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
-</div>
-</div>
 <h1 class="font-display-lg text-display-lg mb-stack-md text-on-surface">
 Thank you. We’ve got your message.
 </h1>
 <div class="flex items-center justify-center gap-2 mb-section-gap">
-<span class="intelligence-node"></span>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
 Someone from our team will read it and reply by email.
 </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter text-left">
-<div class="glass-card reveal-on-scroll p-stack-lg rounded-xl transition-all duration-300 hover:border-primary/40 group">
-<span class="material-symbols-outlined text-primary mb-base" data-icon="auto_awesome">auto_awesome</span>
+<div class="border-t border-outline/30 pt-5">
 <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">We read it</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">A person reads every message.</p>
 </div>
-<div class="glass-card reveal-on-scroll p-stack-lg rounded-xl transition-all duration-300 hover:border-primary/40 group">
-<span class="material-symbols-outlined text-primary mb-base" data-icon="mail">mail</span>
+<div class="border-t border-outline/30 pt-5">
 <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">We reply</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">We’ll write to the email address you gave us.</p>
 </div>
-<div class="glass-card reveal-on-scroll p-stack-lg rounded-xl transition-all duration-300 hover:border-primary/40 group">
-<span class="material-symbols-outlined text-primary mb-base" data-icon="timeline">timeline</span>
+<div class="border-t border-outline/30 pt-5">
 <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">We talk</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">If it looks like a good fit, we’ll set up a call.</p>
 </div>
@@ -84,14 +71,9 @@ Someone from our team will read it and reply by email.
 <div class="mt-section-gap">
 <a href="/research/index.html" class="inline-flex items-center gap-2 font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all group">
 <span>Read our editorials</span>
-<span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
 </a>
 </div>
 </section>
-<!-- Aesthetic Abstract Image Background -->
-<div class="absolute inset-0 z-0 opacity-20 mix-blend-overlay pointer-events-none">
-<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-UxAkMCa_xz41ZUAS_2ncgjCVu7jB8sk38UNcTtY7Hsb5xQXOQAegOYZcLobDws5POs54dYg6fHNJ3goRqVF75E3PCu4R-P8rRc0kfDp9QpXKLruBVrjA-SWuYbgnFMWpT-cPRsqingQQqzYm53u0zui6ya5_oAFdz2mRGjth_Rescu-TKOTrPG2GcT3GgrStzrCeoFONuroWBde6gNvAsC-nvcY-sM-PqvwyT5gMZTGDkvxhsm8k')"></div>
-</div>
 </main>
 <!-- Footer -->
 <footer class="w-full relative bg-surface-container-lowest border-t border-white/5 mt-auto z-20">
@@ -102,28 +84,17 @@ Someone from our team will read it and reply by email.
 <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Proactive care through Empathetic Intelligence. AI-native infrastructure for social care.</p>
 <div class="flex flex-wrap gap-x-4 gap-y-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2" href="https://x.com/aultrumai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">alternate_email</span>X (Twitter)</a><a class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2" href="https://instagram.com/aultrumai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>Instagram</a></div>
 </div>
-<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mb-4">Products</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/flowstate/">Flowstate</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/persona/">Persona</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/pleasant/">Pleasant</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/flowstate/#carer-app">Carer App</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/elements/">Elements add-ons</a></div></div>
-<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mb-4">Resources</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/statements/">Statements</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/research/index.html">Editorials</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/shop.html">Merch</a></div></div>
-<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mb-4">Company</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/mantle/">Mantle</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/vision.html">Vision</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/manifesto.html">Manifesto</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://clumsy-bellflower-61e.notion.site/Careers-3d8547e8d49a808e9582e864183d1d9f?source=copy_link">Careers</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/apply.html">Contact</a></div></div>
-<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mb-4">Legal</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/privacy/">Privacy policy</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/terms/">Terms of service</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/dpa/">Data processing</a></div></div>
+<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 mb-4">Products</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/flowstate/">Flowstate</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/persona/">Persona</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/pleasant/">Pleasant</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/flowstate/#carer-app">Carer App</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/elements/">Elements add-ons</a></div></div>
+<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 mb-4">Resources</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/statements/">Statements</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/research/index.html">Editorials</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/shop.html">Merch</a></div></div>
+<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 mb-4">Company</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/mantle/">Mantle</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/vision.html">Vision</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/manifesto.html">Manifesto</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://clumsy-bellflower-61e.notion.site/Careers-3d8547e8d49a808e9582e864183d1d9f?source=copy_link">Careers</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/apply.html">Contact</a></div></div>
+<div><h4 class="font-label-sm text-label-sm text-on-surface-variant/70 mb-4">Legal</h4><div class="flex flex-col gap-2"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/privacy/">Privacy policy</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/terms/">Terms of service</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/dpa/">Data processing</a></div></div>
 </div>
 <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 <p class="font-body-md text-body-md text-on-surface-variant/60">© 2026 Aultrum. All rights reserved.</p>
-<a href="/manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-full font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
+<a href="/manifesto.html" class="bg-accent-blue text-on-primary px-6 py-2 rounded-lg font-label-sm transition-all duration-200 active:scale-95 text-center inline-block">Manifesto</a>
 </div>
 </div>
 </footer>
-<script>
-document.querySelectorAll('.glass-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
-});
-</script>
 </body>
 </html>
 

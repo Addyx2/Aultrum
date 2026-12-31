@@ -60,54 +60,39 @@ H2 = "font-headline-lg text-headline-md md:text-headline-lg text-ink-dark tracki
 H2_WHITE = "font-headline-lg text-headline-md md:text-headline-lg text-white tracking-tight"
 BTN = "inline-flex items-center justify-center gap-1.5 bg-ink-primary text-on-primary font-body-sm px-5 py-3 rounded-full hover:bg-primary-container transition-all"
 ARROW = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>'
-GRID = '<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none"><div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 32px 32px;"></div></div>'
 SHADOW = "shadow-[0_28px_70px_-24px_rgba(0,16,90,0.55)]"
 
 
-def eyebrow(t):
-    return f'<div class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider mb-2">{t}</div>'
-
-
-def chip(t):
-    return f'<span class="px-2.5 py-1 bg-surface rounded-full text-ink-secondary font-label-mono text-label-mono border border-border-editorial">{t}</span>'
-
-
-def pill(t):
-    return f'<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[{PILL_TEXT}] font-label-mono text-label-mono uppercase tracking-wider mb-3"><span class="w-1.5 h-1.5 rounded-full bg-[{DOT}] animate-pulse"></span>{t}</div>'
-
-
 def frame(src, alt, w=2880, h=1800, base="/elements/img"):
-    return f'<figure class="min-w-0 bg-surface-container-low border border-border-editorial rounded-xl p-2 shadow-sm"><img class="w-full h-auto rounded-lg border border-border-editorial" src="{base}/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
+    return f'<figure class="min-w-0"><img class="w-full h-auto rounded-xl border border-border-editorial" src="{base}/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
 
 def check_list(items, dark=False):
-    line, icon, text = ("border-white/15", "text-[#b8d2ff]", "text-white/90") if dark else ("border-border-editorial", "text-ink-primary", "text-ink-dark")
-    return '<ul class="w-full">' + "".join(f'<li class="flex gap-3 py-3 border-t {line}"><span class="material-symbols-outlined text-[18px] {icon} shrink-0" aria-hidden="true">check</span><span class="font-body-md {text}">{i}</span></li>' for i in items) + "</ul>"
+    line, text = ("border-white/25", "text-white/90") if dark else ("border-border-editorial", "text-ink-dark")
+    return '<ul class="w-full">' + "".join(f'<li class="py-3 border-t {line} font-body-md text-body-md {text}">{i}</li>' for i in items) + "</ul>"
 
 
 def cell(icon, label, title, text):
-    lab = f'<span class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider">{label}</span>' if label else ""
-    return f'<div class="bg-surface-container-lowest p-6 md:p-8 flex flex-col gap-3"><span class="material-symbols-outlined text-[22px] text-ink-primary" aria-hidden="true">{icon}</span>{lab}<h3 class="font-headline-sm text-headline-sm text-ink-dark">{title}</h3><p class="font-body-md text-ink-muted">{text}</p></div>'
+    return f'<div class="border-t border-ink-dark/25 pt-5 flex flex-col gap-2"><h3 class="font-headline-sm text-headline-sm text-ink-dark">{title}</h3><p class="font-body-md text-body-md text-ink-muted max-w-[44ch]">{text}</p></div>'
 
 
-def module(id, icon, name, text, chips, points):
-    return f'''<article id="{id}" class="scroll-mt-24 bg-surface-container-low rounded-xl p-8 flex flex-col border border-border-editorial shadow-sm min-w-0">
-<div class="flex items-center justify-between mb-6"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-ink-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">{icon}</span></span><h3 class="font-headline-md text-headline-sm md:text-headline-md text-ink-dark">{name}</h3></div><span class="px-2.5 py-1 rounded-full bg-ink-primary/10 text-ink-primary font-label-mono text-[10px] tracking-wider font-medium uppercase">COMING LATER</span></div>
-<p class="font-body-md text-ink-muted mb-6">{text}</p>
-<div class="flex flex-wrap gap-2 mb-6">{"".join(chip(c) for c in chips)}</div>
+def module(id, name, text, points):
+    return f'''<article id="{id}" class="scroll-mt-24 border-t border-ink-primary pt-6 flex flex-col min-w-0">
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-primary tracking-tight">{name}</h3>
+<p class="font-body-lg text-body-lg text-ink-muted mt-3 mb-6">{text}</p>
 {check_list(points)}
-<a class="mt-8 inline-flex items-center gap-2 font-body-sm font-medium text-ink-primary hover:translate-x-1 transition-transform" href="mailto:{CONTACT}?subject={name}"><span>Ask to hear when {name} is ready</span>{ARROW}</a>
+<a class="mt-6 self-start font-body-sm text-body-sm font-medium text-ink-primary hover:underline" href="mailto:{CONTACT}?subject={name}">Ask to hear when {name} is ready</a>
 </article>'''
 
 
-def feature(id, label, title, body, items, image, flip=False):
-    text = f'<div class="lg:col-span-5 flex flex-col items-start gap-4 min-w-0">{eyebrow(label)}<h2 class="{H2}">{title}</h2><p class="font-body-lg text-body-lg text-ink-muted">{body}</p>{check_list(items)}</div>'
+def feature(id, title, body, items, image, flip=False):
+    text = f'<div class="lg:col-span-5 flex flex-col items-start gap-4 min-w-0"><h2 class="{H2}">{title}</h2><p class="font-body-lg text-body-lg text-ink-muted">{body}</p>{check_list(items)}</div>'
     pic = f'<div class="lg:col-span-7 min-w-0 {"lg:order-first" if flip else ""}">{image}</div>'
     return f'<section id="{id}" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="{W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">{text}{pic}</div></section>'
 
 
 def cta_band(title, text, second, primary=None):
-    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center">{GRID}<div class="relative z-10 {W} flex flex-col items-center">{pill("COMING LATER")}<h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{primary[0] if primary else DEMO}"><span>{primary[1] if primary else "Book a demo"}</span>{ARROW}</a>{second}</div></div></section>'''
+    return f'''<section class="w-full relative overflow-hidden bg-[{CTA}] py-20 md:py-28 text-center flex flex-col items-center"><div class="relative z-10 {W} flex flex-col items-center"><h2 class="font-display-hero text-headline-lg md:text-display-hero text-white tracking-tight max-w-3xl">{title}</h2><p class="font-body-lg text-white/80 max-w-xl mt-4 mb-8">{text}</p><div class="flex flex-col sm:flex-row items-center gap-4"><a class="inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/90 transition-all shadow-md" href="{primary[0] if primary else DEMO}"><span>{primary[1] if primary else "Book a demo"}</span></a>{second}</div></div></section>'''
 
 
 def main_wrap(inner):
@@ -121,7 +106,7 @@ STEPS = [
     ("cable", "03", "Connect your systems", "Work with an add-on inside Flowstate, Pleasant or your own software."),
     ("monitoring", "04", "Look back", "See each conversation and event in one place, with what was sent and when."),
 ]
-art_panel = f'''<figure class="relative overflow-hidden rounded-xl aspect-[4/3] md:aspect-[16/9] bg-[#2a46e0] bg-cover bg-center" style="background-image:url(/img/home/art-wide.jpg)"><img class="absolute left-[6%] top-[10%] w-[112%] max-w-none h-auto rounded-lg ring-1 ring-black/10 {SHADOW}" src="/elements/img/dashboard.jpg" alt="An early look at the Elements app: Gateway and Peak, connected systems and recent events" width="2880" height="1800" loading="lazy"><figcaption class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-surface/90 backdrop-blur-md font-body-sm text-body-sm text-ink-dark">The Elements app, an early look</figcaption></figure>'''
+art_panel = f'''<figure><div class="relative overflow-hidden rounded-xl aspect-[4/3] md:aspect-[16/9] bg-[#2a46e0] bg-cover bg-center" style="background-image:url(/img/home/art-wide.jpg)"><img class="absolute left-[6%] top-[10%] w-[112%] max-w-none h-auto rounded-lg ring-1 ring-black/10 {SHADOW}" src="/elements/img/dashboard.jpg" alt="An early look at the Elements app: Gateway and Peak, connected systems and recent events" width="2880" height="1800" loading="lazy"></div><figcaption class="mt-3 font-body-sm text-body-sm text-ink-muted">The Elements app, an early look</figcaption></figure>'''
 
 
 # ---------------------------------------------------------------- Demo
@@ -146,34 +131,34 @@ SCENARIOS = [
 
 def scenario_panel(key, title, channel, lines, card, first):
     msgs = "".join(
-        f'<div data-line class="flex {"justify-start" if who == "them" else "justify-end"}"><div class="max-w-[85%] rounded-2xl px-3.5 py-2 font-body-md {"bg-surface-container-high text-ink-dark" if who == "them" else "bg-ink-primary text-on-primary"}"><p class="font-label-mono text-[10px] uppercase tracking-wider opacity-70 mb-0.5">{name or "Gateway"}</p><p>{text}</p></div></div>'
+        f'<div data-line class="flex {"justify-start" if who == "them" else "justify-end"}"><div class="max-w-[85%] rounded-xl px-3.5 py-2 font-body-md {"bg-surface-container-high text-ink-dark" if who == "them" else "bg-ink-primary text-on-primary"}"><p class="font-body-sm text-body-sm opacity-75 mb-0.5">{name or "Gateway"}</p><p>{text}</p></div></div>'
         for who, name, text in lines
     )
     sev, icon, ctitle, cdetail, fix = card
     crit = sev == "critical"
     result = f"""<div data-result class="rounded-xl border {"border-red-200 bg-red-50" if crit else "border-amber-200 bg-amber-50"} p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-<div class="flex items-start gap-3 min-w-0"><span class="material-symbols-outlined text-[20px] {"text-red-600" if crit else "text-amber-600"}" aria-hidden="true">{icon}</span><div class="min-w-0"><p class="font-body-md text-ink-dark font-medium">{ctitle} <span class="ml-1 align-middle font-label-mono text-[10px] px-1.5 py-0.5 rounded {"bg-red-100 text-red-700" if crit else "bg-amber-100 text-amber-800"}">{"CRITICAL" if crit else "REVIEW"}</span></p><p class="font-body-sm text-body-sm text-ink-muted">{cdetail}</p></div></div>
-<span class="shrink-0 inline-flex items-center rounded-lg px-3 py-1.5 font-body-sm text-white {"bg-red-600" if crit else "bg-ink-dark"}">{fix} →</span></div>"""
+<div class="flex items-start gap-3 min-w-0"><span class="material-symbols-outlined text-[20px] {"text-red-600" if crit else "text-amber-600"}" aria-hidden="true">{icon}</span><div class="min-w-0"><p class="font-body-md text-ink-dark font-medium">{ctitle}</p><p class="font-body-sm text-body-sm text-ink-muted">{cdetail}</p></div></div>
+<span class="shrink-0 inline-flex items-center rounded-lg px-3 py-1.5 font-body-sm text-white {"bg-red-600" if crit else "bg-ink-dark"}">{fix}</span></div>"""
     return f"""<div data-scenario="{key}" role="tabpanel" aria-label="{title}" {"" if first else "hidden"} class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div class="bg-surface-container-lowest border border-border-editorial rounded-xl flex flex-col min-h-[340px]"><div class="px-4 py-3 border-b border-border-editorial flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm text-ink-dark font-medium">{title}</span><span class="font-label-mono text-label-mono text-ink-muted">{channel}</span></div>
-<div class="flex-1 p-4 space-y-3" data-thread aria-live="polite">{msgs}<div data-typing hidden class="flex justify-end"><span class="rounded-2xl bg-surface-container-high px-3.5 py-2 font-body-sm text-ink-muted">Gateway is typing…</span></div></div></div>
-<div class="flex flex-col gap-4"><p class="font-label-mono text-label-mono text-ink-primary uppercase tracking-wider">What your team will see</p>{result}
+<div class="bg-surface-container-lowest border border-border-editorial rounded-xl flex flex-col min-h-[340px]"><div class="px-4 py-3 border-b border-border-editorial flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm text-ink-dark font-medium">{title}</span><span class="font-body-sm text-body-sm text-ink-muted">{channel}</span></div>
+<div class="flex-1 p-4 space-y-3" data-thread aria-live="polite">{msgs}<div data-typing hidden class="flex justify-end"><span class="rounded-xl bg-surface-container-high px-3.5 py-2 font-body-sm text-ink-muted">Gateway is typing…</span></div></div></div>
+<div class="flex flex-col gap-4"><p class="font-body-sm text-body-sm font-medium text-ink-primary">What your team will see</p>{result}
 <p class="font-body-sm text-body-sm text-ink-muted" data-note>Your team can read the conversation, take over and reply. Nothing is booked or changed until a person does it. Gateway isn’t an emergency service.</p></div>
 </div>"""
 
 
 TABS = "".join(
-    f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if i == 0 else "false"}" class="px-4 py-2 rounded-full border font-body-sm text-body-sm transition-colors {"bg-ink-primary text-on-primary border-ink-primary" if i == 0 else "bg-surface text-ink-dark border-border-editorial hover:border-ink-primary"}">{t}</button>'
+    f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if i == 0 else "false"}" class="py-2 border-b-2 font-body-md text-body-md transition-colors {"text-ink-primary border-ink-primary" if i == 0 else "text-ink-muted border-transparent hover:text-ink-dark"}">{t}</button>'
     for i, (k, t, *_rest) in enumerate(SCENARIOS)
 )
 TRY = f"""<section id="try" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="{W} py-16 md:py-24">
-<div class="max-w-2xl mb-8">{eyebrow("GATEWAY, STEP BY STEP")}<h2 class="{H2}">See how Gateway will handle a call.</h2><p class="font-body-lg text-ink-muted mt-3">Pick a situation. This is a scripted example with made-up people. Gateway takes enquiries and messages. It never books or changes anything itself.</p></div>
-<div class="flex flex-wrap items-center gap-2 mb-6" role="tablist" aria-label="Situations">{TABS}<button type="button" data-replay class="ml-auto inline-flex items-center gap-1 font-body-sm text-body-sm text-ink-primary hover:text-ink-dark"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>Play again</button></div>
+<div class="max-w-2xl mb-8"><h2 class="{H2}">See how Gateway will handle a call.</h2><p class="font-body-lg text-ink-muted mt-3">Pick a situation. This is a scripted example with made-up people. Gateway takes enquiries and messages. It never books or changes anything itself.</p></div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1 mb-6" role="tablist" aria-label="Situations">{TABS}<button type="button" data-replay class="ml-auto inline-flex items-center gap-1 font-body-sm text-body-sm text-ink-primary hover:text-ink-dark"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>Play again</button></div>
 {"".join(scenario_panel(k, t, ch, lines, card, i == 0) for i, (k, t, ch, lines, card) in enumerate(SCENARIOS))}
 </div></section>"""
 
 TRY_JS = """<script>(()=>{const tabs=[...document.querySelectorAll("[data-tab]")],panels=[...document.querySelectorAll("[data-scenario]")];
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let timers=[];const ON=["bg-ink-primary","text-on-primary","border-ink-primary"],OFF=["bg-surface","text-ink-dark","border-border-editorial"];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let timers=[];const ON=["text-ink-primary","border-ink-primary"],OFF=["text-ink-muted","border-transparent"];
 function play(p){timers.forEach(clearTimeout);timers=[];const lines=[...p.querySelectorAll("[data-line]")],typing=p.querySelector("[data-typing]"),result=p.querySelector("[data-result]"),note=p.querySelector("[data-note]");
 if(reduce){lines.forEach(l=>l.hidden=false);typing.hidden=true;result.hidden=false;note.hidden=false;return}
 lines.forEach(l=>l.hidden=true);result.hidden=true;note.hidden=true;typing.hidden=true;let t=300;
@@ -192,34 +177,34 @@ overview = main_wrap(f'''
 <div class="max-w-4xl flex flex-col items-start gap-space-md mb-12">
 <h1 class="{H1}">Add-ons for the parts of care that need a hand.</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-1">Elements add-ons will work alongside Flowstate and Pleasant. Gateway will answer enquiries at any hour. Peak will reward the people who deliver care. Neither is available yet.</p>
-<div class="w-full max-w-xl mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"><a class="{BTN}" href="/flowstate/"><span>See Flowstate, in beta</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a><a class="inline-flex items-center justify-center font-body-sm text-ink-primary hover:text-ink-dark px-4 py-3 rounded-full transition-colors font-medium" href="{DEMO}">Book a demo</a></div>
+<div class="w-full max-w-xl mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"><a class="{BTN}" href="/flowstate/"><span>See Flowstate, in beta</span></a><a class="inline-flex items-center justify-center font-body-sm text-ink-primary hover:text-ink-dark px-4 py-3 rounded-full transition-colors font-medium" href="{DEMO}">Book a demo</a></div>
 </div>
 {art_panel}
 </section>
 <section id="modules" class="w-full scroll-mt-20 py-16 md:py-24 {W}">
-<div class="max-w-2xl mb-12">{eyebrow("ADD-ONS")}<h2 class="{H2}">Two add-ons, coming later.</h2><p class="font-body-lg text-ink-muted mt-3">We’re finishing Flowstate first. When Gateway and Peak are ready, you’ll add only the ones you need.</p></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-{module("gateway", "call", "Gateway", "An AI receptionist for enquiries. It will answer calls, texts and web chat at any hour, using your own information, and take down each enquiry and message for your team.", ["CALLS", "TEXTS", "WEB CHAT", "PASSED TO A PERSON"], ["Tells people it’s an AI, and answers only from what you’ve told it", "Takes down enquiries and messages, and sends them to your team", "Passes people to your team when they ask"])}
-{module("peak", "workspace_premium", "Peak", "Recognition for good work. Carers will earn points for shifts, punctuality and praise, and choose a reward.", ["EARN POINTS", "PRAISE", "REWARDS"], ["Points for shifts, punctuality and praise", "Your team approves each reward", "A record of every point given and spent"])}
+<div class="max-w-2xl mb-12"><h2 class="{H2}">Two add-ons, coming later.</h2><p class="font-body-lg text-ink-muted mt-3">We’re finishing Flowstate first. When Gateway and Peak are ready, you’ll add only the ones you need.</p></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14">
+{module("gateway", "Gateway", "An AI receptionist for enquiries. It will answer calls, texts and web chat at any hour, using your own information, and take down each enquiry and message for your team.", ["Tells people it’s an AI, and answers only from what you’ve told it", "Takes down enquiries and messages, and sends them to your team", "Passes people to your team when they ask"])}
+{module("peak", "Peak", "Recognition for good work. Carers will earn points for shifts, punctuality and praise, and choose a reward.", ["Points for shifts, punctuality and praise", "Your team approves each reward", "A record of every point given and spent"])}
 </div></section>
 {TRY}
 <section id="how" class="w-full scroll-mt-20 border-t border-border-editorial"><div class="{W} py-16 md:py-24">
-<div class="max-w-2xl mb-12">{eyebrow("HOW IT WILL WORK")}<h2 class="{H2}">Your systems stay in charge.</h2><p class="font-body-lg text-ink-muted mt-3">An add-on won’t change your records directly. It asks your system, so your permissions, approvals and history still apply.</p></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">{"".join(cell(*s) for s in STEPS)}</div>
+<div class="max-w-2xl mb-12"><h2 class="{H2}">Your systems stay in charge.</h2><p class="font-body-lg text-ink-muted mt-3">An add-on won’t change your records directly. It asks your system, so your permissions, approvals and history still apply.</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">{"".join(cell(*s) for s in STEPS)}</div>
 </div></section>
 <section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24">
-<div class="max-w-2xl mb-12">{eyebrow("WHERE IT RUNS")}<h2 class="{H2}">Use them where you already work.</h2><p class="font-body-lg text-ink-muted mt-3">Each add-on will open on its own or inside the platform you use.</p></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
+<div class="max-w-2xl mb-12"><h2 class="{H2}">Use them where you already work.</h2><p class="font-body-lg text-ink-muted mt-3">Each add-on will open on its own or inside the platform you use.</p></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
 {cell("hub", "", "On its own", "In the Elements app, alongside the systems you already have.")}
 {cell("badge", "", "Inside Flowstate or Pleasant", "Next to your shifts, carers and clients, with the same sign-in.")}
 </div></div></section>
-<section id="custom" class="w-full scroll-mt-20 relative overflow-hidden bg-[{BAND}]">{GRID}<div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-<div class="lg:col-span-8 flex flex-col items-start gap-4 min-w-0">{pill("CUSTOM BUILDS")}<h2 class="{H2_WHITE}">Have an idea? Let’s talk about building it.</h2><p class="font-body-lg text-white/80">Tell us the workflow you wish you had. If it’s a good fit, we can build it as an add-on for your organisation.</p>{check_list(["Private to your organisation", "The same signed links and event history as Gateway and Peak", "Connects to the systems you already use"], dark=True)}<a class="mt-2 inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-all" href="{DEMO}"><span>Talk to us about a build</span>{ARROW}</a></div>
+<section id="custom" class="w-full scroll-mt-20 relative overflow-hidden bg-[{BAND}]"><div class="relative z-10 {W} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<div class="lg:col-span-8 flex flex-col items-start gap-4 min-w-0"><h2 class="{H2_WHITE}">Have an idea? Let’s talk about building it.</h2><p class="font-body-lg text-white/80">Tell us the workflow you wish you had. If it’s a good fit, we can build it as an add-on for your organisation.</p>{check_list(["Private to your organisation", "The same signed links and event history as Gateway and Peak", "Connects to the systems you already use"], dark=True)}<a class="mt-2 inline-flex items-center gap-2 bg-white text-ink-primary font-body-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-all" href="{DEMO}"><span>Talk to us about a build</span></a></div>
 </div></section>
-{feature("console", "THE APP", "One place for both.", "The Elements app will hold Gateway’s inbox, Peak’s rewards and your team.", ["An inbox of enquiries and messages to follow up", "Carers see their own points and ask for rewards", "Your team, with the systems you connect"], frame("app.jpg", "An early look at Gateway in the Elements app: conversations to follow up, and those waiting for a person"), flip=True)}
+{feature("console", "One place for both.", "The Elements app will hold Gateway’s inbox, Peak’s rewards and your team.", ["An inbox of enquiries and messages to follow up", "Carers see their own points and ask for rewards", "Your team, with the systems you connect"], frame("app.jpg", "An early look at Gateway in the Elements app: conversations to follow up, and those waiting for a person"), flip=True)}
 <section class="w-full border-t border-border-editorial"><div class="{W} py-16 md:py-24">
-<div class="max-w-2xl mb-12">{eyebrow("SECURITY")}<h2 class="{H2}">Careful with people’s information.</h2></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
+<div class="max-w-2xl mb-12"><h2 class="{H2}">Careful with people’s information.</h2></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
 {cell("block", "", "No direct changes", "Add-ons ask your system to act. Your rules decide.")}
 {cell("lock", "", "Only where you allow", "Add-on screens open only inside the systems you choose.")}
 {cell("verified", "", "Signed links", "Links and events are signed, so a copied or altered one can be refused.")}
@@ -232,8 +217,8 @@ write(ROOT / "index.html", "Elements add-ons, coming later | Aultrum", "Gateway 
 
 # ---------------------------------------------------------------- Book a demo
 demo = main_wrap(f'''<section class="w-full pt-10 pb-16 md:pt-16 md:pb-24 {W} grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-<div class="lg:col-span-5 flex flex-col items-start gap-space-md min-w-0">{eyebrow("BOOK A DEMO")}<h1 class="{H1}">See it on a day like yours.</h1><p class="font-body-lg text-body-lg text-on-surface-variant">Pick a time that suits you and we’ll send a calendar invite.</p>
-<div class="w-full mt-4">{eyebrow("WHAT WE'LL COVER")}{check_list(["A missed visit, from the first alert to a closed case", "Asking Associate who can cover a shift", "Qualifiers: what to fix or check before a shift starts", "Bringing in your carers and visits", "Your questions about price and the beta"])}</div>
+<div class="lg:col-span-5 flex flex-col items-start gap-space-md min-w-0"><h1 class="{H1}">See it on a day like yours.</h1><p class="font-body-lg text-body-lg text-on-surface-variant">Pick a time that suits you and we’ll send a calendar invite.</p>
+<div class="w-full mt-4"><h2 class="font-headline-sm text-headline-sm text-ink-dark mb-4">What we’ll cover</h2>{check_list(["A missed visit, from the first alert to a closed case", "Asking Associate who can cover a shift", "Qualifiers: what to fix or check before a shift starts", "Bringing in your carers and visits", "Your questions about price and the beta"])}</div>
 <p class="font-body-sm text-body-sm text-ink-muted mt-2">Prefer email? <a class="text-ink-primary font-medium hover:underline" href="mailto:{CONTACT}?subject=Aultrum%20demo">{CONTACT}</a></p></div>
 <div class="lg:col-span-7 min-w-0 bg-surface-container-lowest border border-border-editorial rounded-xl p-2 sm:p-4 shadow-sm"><div id="cal-elements-demo" style="width:100%;min-height:680px;overflow:auto"></div></div>
 </section>''')

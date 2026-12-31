@@ -17,7 +17,7 @@ header = home[home.index("<header") : home.index("</header>") + 9]
 footer = home[home.index("<footer") : home.index("</footer>") + 9]
 
 W = "max-w-[1320px] mx-auto px-margin md:px-margin-md lg:px-margin-lg"
-EYEBROW = "font-label-mono text-label-mono text-ink-primary uppercase tracking-wider"
+LABEL = "font-body-sm text-body-sm font-medium text-ink-primary"
 MAIL = f'<a class="text-ink-primary hover:underline" href="mailto:{CONTACT}">{CONTACT}</a>'
 
 # Companies that handle personal data for us, and why. Shared by the privacy policy and the DPA.
@@ -33,7 +33,7 @@ SUBPROCESSORS = [
 
 def sub_table():
     rows = "".join(f'<tr class="border-t border-border-editorial align-top"><td class="px-4 py-3 font-medium text-ink-dark">{n}</td><td class="px-4 py-3 text-ink-muted">{w}</td><td class="px-4 py-3 text-ink-muted">{l}</td></tr>' for n, w, l in SUBPROCESSORS)
-    return f'<div class="overflow-x-auto rounded-xl border border-border-editorial bg-surface-container-lowest not-prose"><table class="w-full min-w-[640px] font-body-md text-left"><thead class="bg-surface-container-low"><tr><th class="px-4 py-3 font-label-mono text-label-mono uppercase tracking-wider text-ink-muted">Company</th><th class="px-4 py-3 font-label-mono text-label-mono uppercase tracking-wider text-ink-muted">What for</th><th class="px-4 py-3 font-label-mono text-label-mono uppercase tracking-wider text-ink-muted">Where</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    return f'<div class="overflow-x-auto rounded-xl border border-border-editorial bg-surface-container-lowest not-prose"><table class="w-full min-w-[640px] font-body-md text-left"><thead class="bg-surface-container-low"><tr><th class="px-4 py-3 font-body-sm text-body-sm font-medium text-ink-muted">Company</th><th class="px-4 py-3 font-body-sm text-body-sm font-medium text-ink-muted">What for</th><th class="px-4 py-3 font-body-sm text-body-sm font-medium text-ink-muted">Where</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
 
 def ul(items):
@@ -50,10 +50,10 @@ def sections(parts):
 def write(slug, title, lead, parts, description):
     toc, body = sections(parts)
     main = f'''<main class="w-full pt-16 bg-surface"><div class="{W} pt-10 pb-16 md:pt-16 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
-<aside class="lg:col-span-3 lg:sticky lg:top-24 self-start hidden lg:block"><p class="{EYEBROW} mb-3">Contents</p><ol class="flex flex-col gap-2 font-body-sm text-ink-muted list-decimal pl-4">{toc}</ol>
-<p class="{EYEBROW} mt-8 mb-3">Legal</p><div class="flex flex-col gap-2 font-body-sm"><a class="text-ink-muted hover:text-ink-primary" href="/privacy/">Privacy policy</a><a class="text-ink-muted hover:text-ink-primary" href="/terms/">Terms of service</a><a class="text-ink-muted hover:text-ink-primary" href="/dpa/">Data processing agreement</a></div></aside>
+<aside class="lg:col-span-3 lg:sticky lg:top-24 self-start hidden lg:block"><p class="{LABEL} mb-3">Contents</p><ol class="flex flex-col gap-2 font-body-sm text-ink-muted list-decimal pl-4">{toc}</ol>
+<p class="{LABEL} mt-8 mb-3">Legal</p><div class="flex flex-col gap-2 font-body-sm"><a class="text-ink-muted hover:text-ink-primary" href="/privacy/">Privacy policy</a><a class="text-ink-muted hover:text-ink-primary" href="/terms/">Terms of service</a><a class="text-ink-muted hover:text-ink-primary" href="/dpa/">Data processing agreement</a></div></aside>
 <article class="lg:col-span-8 lg:col-start-5 min-w-0 flex flex-col gap-10 font-body-lg text-body-lg text-ink-dark [&_a]:break-words">
-<header class="flex flex-col gap-3"><p class="{EYEBROW}">Last updated {UPDATED}</p><h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-primary tracking-tight">{title}</h1><p class="text-on-surface-variant">{lead}</p></header>
+<header class="flex flex-col gap-3"><p class="{LABEL}">Last updated {UPDATED}</p><h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-primary tracking-tight">{title}</h1><p class="text-on-surface-variant">{lead}</p></header>
 {body}
 </article></div></main>'''
     h = re.sub(r"<title>[^<]*</title>", f"<title>{title} | Aultrum</title>", head)
