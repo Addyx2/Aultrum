@@ -63,7 +63,7 @@ FEATURES = [
 ]
 items = "".join(f'<li><div class="hl-art" style="--bg:{bg}" aria-hidden="true"><div class="hl-in">{art}</div></div><h3>{n}</h3><p>{t}</p></li>' for n, bg, art, t in FEATURES)
 SECTION = f'''<!-- FEATURES: written by scripts/highlights.py -->
-<section id="features" class="hl"><div class="hl-wrap"><div class="hl-head"><div><h2>Flowstate features</h2><p>A care coordinator’s day in one place, with Persona working across all of it. In beta.</p></div><div class="hl-links"><a href="/flowstate/">Explore Flowstate</a><a href="/persona/">Meet Persona</a></div></div>
+<section id="features" class="hl"><div class="hl-wrap"><div class="hl-head"><div><h2>Save hours of manual coordination with predictive care intelligence.</h2><p>A care coordinator’s day in one place, with Persona working across all of it. In beta.</p></div><div class="hl-links"><a href="/flowstate/">Explore Flowstate</a><a href="/persona/">Meet Persona</a></div></div>
 <ul class="hl-list" tabindex="0" aria-label="Flowstate features">{items}</ul><p class="hl-note">Names and figures in the pictures are examples.</p></div></section>
 <!-- /FEATURES -->
 '''
