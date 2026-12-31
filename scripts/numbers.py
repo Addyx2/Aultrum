@@ -39,7 +39,7 @@ ARROW = '<svg viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width
 
 facts = "".join(f'<li><button type="button" data-n="{round(n / 50_000)}" aria-pressed="false"><b>{b}</b><span>{t}</span></button></li>' for b, n, t, *_ in FACTS)
 HOME = f'''<!-- NUMBERS: written by scripts/numbers.py -->
-<section id="numbers" class="nm nm-home"><div class="nm-wrap"><h2>Every society is dependent on rapid and quality social care.</h2><ul class="nm-facts">{facts}</ul></div>
+<section id="numbers" class="nm nm-home"><div class="nm-wrap"><h2>Every society depends on rapid, quality social care.</h2><ul class="nm-facts">{facts}</ul></div>
 <div class="nm-sky"><canvas role="img" aria-label="A flock of geese in flight. Each goose stands for 50,000 people or jobs, so the flock changes with the number chosen."></canvas><div class="nm-key"><div class="nm-wrap"><p>Each goose is 50,000 people or jobs</p><button type="button" data-pause>Pause</button></div></div></div>
 <div class="nm-wrap nm-pub"><div><h3>Publications</h3><p><strong>Social Care in Numbers.</strong> We measure the progress of social care as a means of informing the needs of adult care in the UK.</p></div><a class="nm-go" href="/numbers/">aultrum.co.uk/numbers{ARROW}</a></div>
 <script src="/assets/flock.js" defer></script></section>

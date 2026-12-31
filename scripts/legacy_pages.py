@@ -27,7 +27,7 @@ FOOTER = f'''<footer class="w-full relative bg-surface-container-lowest border-t
 <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Proactive care through Empathetic Intelligence. AI-native infrastructure for social care.</p>
 <div class="flex flex-wrap gap-x-4 gap-y-2"><a class="{LINK} flex items-center gap-2" href="https://x.com/aultrumai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">alternate_email</span>X (Twitter)</a><a class="{LINK} flex items-center gap-2" href="https://instagram.com/aultrumai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>Instagram</a></div>
 </div>
-{col("Products", [("Elements", "/elements/"), ("Pleasant", "/pleasant/"), ("Pricing", "/pleasant/pricing/")])}
+{col("Products", [("Flowstate", "/flowstate/"), ("Persona", "/persona/"), ("Pleasant", "/pleasant/"), ("Carer App", "/flowstate/#carer-app"), ("Elements add-ons", "/elements/")])}
 {col("Resources", [("Statements", "/statements/"), ("Editorials", "/research/index.html"), ("Merch", "/shop.html")])}
 {col("Company", [("Mantle", "/mantle/"), ("Vision", "/vision.html"), ("Manifesto", "/manifesto.html"), ("Careers", "https://clumsy-bellflower-61e.notion.site/Careers-3d8547e8d49a808e9582e864183d1d9f?source=copy_link"), ("Contact", "/apply.html")])}
 {col("Legal", [("Privacy policy", "/privacy/"), ("Terms of service", "/terms/"), ("Data processing", "/dpa/")])}

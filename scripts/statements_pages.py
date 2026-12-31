@@ -7,7 +7,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE / "public" / "statements"
 
-home = (SITE / "index.html").read_text(encoding="utf-8")
+from site_home import home
 head = home[: home.index("<header")].replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n', '<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">\n')
 header = home[home.index("<header") : home.index("</header>") + 9]
 footer = home[home.index("<footer") : home.index("</footer>") + 9]
@@ -78,7 +78,7 @@ also = f'''<section class="w-full border-t border-border-editorial"><div class="
 </div></section>'''
 
 index = main_wrap(f'''<section class="w-full pt-10 pb-16 md:pt-16 md:pb-24 {W}">
-<div class="max-w-3xl flex flex-col items-start gap-space-md mb-12"><p class="{EYEBROW}">Statements</p><h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-primary tracking-tight">What we think about quality in care.</h1><p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Short statements on Persona Intelligence, and how quality care can be measured.</p></div>
+<div class="max-w-3xl flex flex-col items-start gap-space-md mb-12"><p class="{EYEBROW}">Statements</p><h1 class="font-display-hero text-headline-lg md:text-display-hero text-ink-primary tracking-tight">What we think about quality in care.</h1><p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Short statements on Persona Intelligence and how quality in care can be measured.</p></div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">{"".join(card(s) for s in STATEMENTS)}</div>
 </section>{also}''')
 write(ROOT / "index.html", "Statements | Aultrum", "Aultrum's statements on Persona Intelligence and quality in social care.", index)
@@ -92,4 +92,4 @@ for s in STATEMENTS:
 <p class="mt-4 font-body-lg text-body-lg text-on-surface-variant">{s["summary"]}</p>
 <div class="mt-10 pt-10 border-t border-border-editorial flex flex-col gap-5 font-body-lg text-body-lg text-ink-dark">{body}</div>
 </div></article>{also}''')
-    write(ROOT / s["slug"] / "index.html", f'{s["title"]} · Statements | Aultrum', s["summary"].replace("“", "").replace("”", ""), article)
+    write(ROOT / s["slug"] / "index.html", f'{s["title"]} · Statements | Aultrum', s["summary"], article)

@@ -11,7 +11,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 OUT = SITE / "public" / "mantle" / "index.html"
 
-home = (SITE / "index.html").read_text(encoding="utf-8")
+from site_home import home
 head = home[: home.index("<header")].replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n', '<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">\n')
 header = home[home.index("<header") : home.index("</header>") + 9]
 footer = home[home.index("<footer") : home.index("</footer>") + 9]
@@ -46,7 +46,7 @@ PRINCIPLES = [
     ("The duty stays with people.", "Carers, nurses, managers, families, commissioners, and the people who build their tools all carry a duty of care. No system carries it for them, and none of ours tries to."),
     ("AI makes care more accurate.", "It shows what is true about a person now, not what was written down years ago, so decisions rest on current evidence rather than old records."),
     ("AI makes care more insightful.", "It sees patterns across thousands of shifts, calls and visits that no one person could hold in mind, and brings them to the person who needs them."),
-    ("Signals, never decisions.", "Our models produce evidence and flags. People weigh them and decide. Every action is approved by a person and recorded."),
+    ("Signals, never decisions.", "Our models produce evidence and flags. People weigh them and decide. What they decide is recorded."),
     ("Time changes people.", "Skills fade without practice, trust grows with continuity, and tiredness builds up over a run of shifts. Care that ignores time treats people as they were, not as they are."),
     ("Records must not hold people back.", "When a constraint has outlived its reason, the duty of care is to notice, and to give people the evidence to release it."),
 ]
@@ -94,7 +94,7 @@ deterrent = section("obligations", "Deterrent obligations", "When a record outli
     cards(EXAMPLES) + f'<p class="mt-6 max-w-3xl {LEAD}">Part of the duty of care is noticing when an obligation has become a deterrent, and producing the evidence that lets someone release it, replace it, or look at it again.</p>')
 
 engine = section("research", "The research", "A model whose main variable is time.",
-    "Mantle’s research is building a temporal model: one that learns how a particular person changes over time, how their situation moves on, and how the obligations on them age. It is not a language model, and it is not a prediction engine. We don’t claim to have solved time; we have found a gap no existing system fills, and we are testing whether this fills it.",
+    "Mantle’s research is building a temporal model: one that learns how a particular person changes over time, how their situation moves on, and how the obligations on them age. It is not a language model, and it is not a prediction engine. We don’t claim to have solved time; we think there is a gap here, and we are testing whether this fills it.",
     f'''<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-px bg-border-editorial border border-border-editorial rounded-xl overflow-hidden">
 <div class="bg-surface p-6 flex flex-col gap-2"><p class="{EYEBROW}">In</p><p class="font-body-md text-ink-dark">A person’s record over time: what they did, how it was assessed, how it turned out. The field it comes from, and the obligations on them, with when each began.</p></div>
@@ -108,14 +108,14 @@ engine = section("research", "The research", "A model whose main variable is tim
 
 in_aultrum = section("aultrum", "In Aultrum", "How the foundation shows up in our products.", "",
     cards([
-        ("Peak", "Recognition that reflects how a carer is doing now: steady attendance, growing rapport, praise that adds up over time."),
-        ("Gateway", "Every enquiry answered and passed to a person, so no one waiting for care is left unheard."),
+        ("Flowstate", "Rest, lateness and rapport looked at for each coming shift, so coordinators see how things are now."),
+        ("Persona", "Associate suggests the next step and says why. A person decides."),
         ("Pleasant", "Training and checks followed as they age, so an expiry is caught before it puts anyone at risk."),
     ]))
 
 why_now = section("now", "Why now", "Three reasons this matters now.", "",
     cards([
-        ("Regulation is looking at time.", "The CQC is moving toward continuous monitoring, and the EU AI Act asks for risk to be reassessed over time. Systems that model time are built to comply."),
+        ("One inspection is one day.", "A visit or a yearly review shows a service as it was that day. Care changes in between, and the evidence should keep up."),
         ("AI makes more data, not better judgement.", "Models can write about time but rarely model it. Seeing people as they are now needs a different kind of model."),
         ("The workforce crisis is about time.", "Skills fade faster than training cycles, and tiredness builds faster than rest. Retention is a question of balance over time."),
     ]))

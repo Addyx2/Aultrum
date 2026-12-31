@@ -11,7 +11,7 @@ UPDATED = "27 October 2026"
 CONTACT = "Wisdom@aultrum.co.uk"
 COMPANY = "Aultrum Technologies Ltd"
 
-home = (SITE / "index.html").read_text(encoding="utf-8")
+from site_home import home
 head = home[: home.index("<header")].replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n', '<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">\n')
 header = home[home.index("<header") : home.index("</header>") + 9]
 footer = home[home.index("<footer") : home.index("</footer>") + 9]

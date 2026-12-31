@@ -1,7 +1,7 @@
 """The main site header: Platforms, Products, Pricing, Resources and Use Flowstate.
 
 Edit the menu here, then run:  python3 scripts/site_header.py && npm run build:home-css
-Writes the header into index.html and the pages that share it. Elements and
+Writes the header, and the homepage's footer, into index.html and the pages that share it. Elements and
 Pleasant keep their own menus, built from scripts/product_header.html.
 Behaviour: public/assets/site-menu.js.
 """
@@ -23,10 +23,10 @@ PRODUCTS = [
     ("Cases", "/flowstate/#cases", "menu-cases.jpg", "Take an incident from the first report to a recorded outcome."),
     ("Qualifiers", "/flowstate/#qualifiers", "menu-qualifiers.jpg", "See what to fix or check before a shift starts, and why."),
 ]
-ELEMENTS = [("Elements", "/elements/"), ("Gateway", "/elements/#gateway"), ("Peak", "/elements/#peak"), ("Log in to Elements", "https://canvas.aultrum.co.uk/login")]
+ELEMENTS = [("Elements add-ons", "/elements/")]
 RESOURCES = [
-    ("Statements", "/statements/", "Our positions on Persona Intelligence and quality."),
-    ("Editorials", "/research/index.html", "Papers and insights on care work."),
+    ("Statements", "/statements/", "What we think about judgement and quality."),
+    ("Editorials", "/research/index.html", "Papers and short pieces on care work."),
     ("Manifesto", "/manifesto.html", "What we believe about care."),
     ("Vision", "/vision.html", "Our invitation to partners."),
 ]
@@ -45,7 +45,7 @@ def cards(items):
 
 def strip():
     links = "".join(f'<a class="text-ink-dark hover:text-ink-primary" href="{h}">{n}</a>' for n, h in ELEMENTS)
-    return f'<div class="mt-7 pt-5 border-t border-border-editorial flex flex-wrap items-center gap-x-6 gap-y-2 font-body-sm text-body-sm"><span class="text-ink-muted">Also from Aultrum</span>{links}</div>'
+    return f'<div class="mt-7 pt-5 border-t border-border-editorial flex flex-wrap items-center gap-x-6 gap-y-2 font-body-sm text-body-sm"><span class="text-ink-muted">Coming later</span>{links}</div>'
 
 
 def resources():
@@ -90,13 +90,17 @@ HEADER = f'''<header class="fixed top-0 left-0 right-0 z-50 bg-surface border-b 
 {panel("Platforms", cards(PLATFORMS) + strip())}
 {panel("Products", cards(PRODUCTS))}
 {panel("Resources", resources())}
-<div id="mobile-menu" class="lg:hidden border-t border-border-editorial bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto" hidden><nav class="max-w-[1320px] mx-auto px-margin md:px-margin-md pb-6 flex flex-col" aria-label="Menu">{m_group("Platforms", m_cards(PLATFORMS) + m_links(ELEMENTS))}{m_group("Products", m_cards(PRODUCTS))}<a class="border-b border-border-editorial py-4 font-headline-sm text-headline-sm text-ink-dark" href="/flowstate/#pricing">Pricing</a>{m_group("Resources", m_links(RESOURCES))}<a class="py-4 font-headline-sm text-headline-sm text-ink-primary" href="/elements/book-a-demo/">Book a demo</a></nav></div>
+<div id="mobile-menu" class="lg:hidden border-t border-border-editorial bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto" hidden><nav class="max-w-[1320px] mx-auto px-margin md:px-margin-md pb-6 flex flex-col" aria-label="Menu">{m_group("Platforms", m_cards(PLATFORMS) + m_links([("Elements add-ons (coming later)", "/elements/")]))}{m_group("Products", m_cards(PRODUCTS))}<a class="border-b border-border-editorial py-4 font-headline-sm text-headline-sm text-ink-dark" href="/flowstate/#pricing">Pricing</a>{m_group("Resources", m_links(RESOURCES))}<a class="py-4 font-headline-sm text-headline-sm text-ink-primary" href="/elements/book-a-demo/">Book a demo</a></nav></div>
 <script src="/assets/site-menu.js" defer></script></header>'''
 
 if __name__ == "__main__":
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    footer = home[home.index("<footer"):home.index("</footer>") + 9]
     for page in PAGES:
         path = SITE / page
         s = path.read_text(encoding="utf-8")
         a, b = s.index("<header"), s.index("</header>") + 9
-        path.write_text(s[:a] + HEADER + s[b:], encoding="utf-8")
+        s = s[:a] + HEADER + s[b:]
+        a, b = s.index("<footer"), s.index("</footer>") + 9
+        path.write_text(s[:a] + footer + s[b:], encoding="utf-8")
         print("header:", page)
